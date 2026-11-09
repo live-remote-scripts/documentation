@@ -2,26 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://live-remote-scripts.github.io/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
     </url>
     <url>
          <loc>https://live-remote-scripts.github.io/contribution/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
     </url>
     <url>
          <loc>https://live-remote-scripts.github.io/getting_started/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
+    </url>
+    <url>
+         <loc>https://live-remote-scripts.github.io/guide/</loc>
+         <lastmod>2026-11-09</lastmod>
     </url>
     <url>
          <loc>https://live-remote-scripts.github.io/api/listeners/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
     </url>
     <url>
          <loc>https://live-remote-scripts.github.io/api/live_object_model/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
     </url>
     <url>
          <loc>https://live-remote-scripts.github.io/api/main_components/</loc>
-         <lastmod>2024-10-17</lastmod>
+         <lastmod>2026-11-09</lastmod>
     </url>
 </urlset>
