@@ -8,6 +8,7 @@ theme:
 nav:
   - About: index.md
   - Getting Started: getting_started.md
+  - Build Your First Script: guide.md
   - Remote Scripts API:
       - Main Components: api/main_components.md
       - Live Object Model: api/live_object_model.md
