@@ -1,0 +1,2180 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://live-remote-scripts.github.io/live-11/api/main_components/">
+      
+      
+        <link rel="prev" href="../../guide/">
+      
+      
+        <link rel="next" href="../live_object_model/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.41">
+    
+    
+      
+        <title>Main Components - Unofficial Live Remote Scripts Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#remote-script-api-main-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Unofficial Live Remote Scripts Docs" class="md-header__button md-logo" aria-label="Unofficial Live Remote Scripts Docs" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Unofficial Live Remote Scripts Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Main Components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Unofficial Live Remote Scripts Docs" class="md-nav__button md-logo" aria-label="Unofficial Live Remote Scripts Docs" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    Unofficial Live Remote Scripts Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build Your First Script
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Remote Scripts API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Remote Scripts API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Main Components
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Main Components
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      __init__
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elementsbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      ElementsBase
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ElementsBase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#factory-keyword-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Factory keyword arguments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functions
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add_encoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_encoder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_modifier_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_modifier_button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_modified_control" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_modified_control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_encoder_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_encoder_matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_button_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_button_matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_submatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_submatrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_sysex_element" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_sysex_element
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_element" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_element
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valid-midi-message-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valid MIDI message types
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Map modes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlsurfacespecification" class="md-nav__link">
+    <span class="md-ellipsis">
+      ControlSurfaceSpecification
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ControlSurfaceSpecification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      Core properties
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      Device control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auto-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Auto-arm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feedback-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      Feedback &amp; colors
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identification-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      Identification handshake
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lifecycle messages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      Display
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlsurface" class="md-nav__link">
+    <span class="md-ellipsis">
+      ControlSurface
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ControlSurface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Methods worth knowing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      Properties
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Built-in components
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writing-your-own-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Writing your own component
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live_object_model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Live Object Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../listeners/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Listeners
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribution/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contribution
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      __init__
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elementsbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      ElementsBase
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ElementsBase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#factory-keyword-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Factory keyword arguments
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functions
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#add_encoder" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_encoder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_modifier_button" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_modifier_button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_modified_control" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_modified_control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_encoder_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_encoder_matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_button_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_button_matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_submatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_submatrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_sysex_element" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_sysex_element
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_element" class="md-nav__link">
+    <span class="md-ellipsis">
+      add_element
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valid-midi-message-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Valid MIDI message types
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Map modes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlsurfacespecification" class="md-nav__link">
+    <span class="md-ellipsis">
+      ControlSurfaceSpecification
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ControlSurfaceSpecification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      Core properties
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-ring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session ring
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      Device control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auto-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Auto-arm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#feedback-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      Feedback &amp; colors
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identification-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      Identification handshake
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lifecycle messages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      Display
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlsurface" class="md-nav__link">
+    <span class="md-ellipsis">
+      ControlSurface
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ControlSurface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Methods worth knowing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      Properties
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Component
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#built-in-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Built-in components
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writing-your-own-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      Writing your own component
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="remote-script-api-main-components">Remote Script API Main Components</h1>
+<p>A v3 Remote Script is built from four pieces that plug into each other:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__init__.create_instance</code></td>
+<td>Entry point Live calls to construct your script</td>
+</tr>
+<tr>
+<td><code>ElementsBase</code> subclass</td>
+<td>Declares the physical controls (encoders, buttons, pads, SysEx)</td>
+</tr>
+<tr>
+<td><code>ControlSurfaceSpecification</code></td>
+<td>Static configuration — elements class, components, mappings, skin</td>
+</tr>
+<tr>
+<td><code>ControlSurface</code> subclass</td>
+<td>Runtime object; owns components, listens to Live, talks to hardware</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this page walks through each of them.</p>
+<h2 id="__init__"><code>__init__</code></h2>
+<p>If you are new to python, you might have recognized, that within each directory
+in a python project, there is a <code>__init__.py</code> file. This file initializes
+a <a href="https://docs.python.org/3/reference/import.html#regular-packages">regular python package</a>
+and everything within this file is executed when the package is imported.</p>
+<p>The entrypoint for <strong>every</strong> Custom Remote Script is the <code>create_instance</code> function
+within the <code>__init__</code> file. The function needs to return your custom implementation of
+the <code>ControlSurface</code>. The function has one call argument <code>c_instance</code> which is
+an opaque handle to the native (C++) side of Live. You never use it directly;
+<code>ControlSurface</code> takes care of passing it through.</p>
+<p>Live will call this function whenever you select the remote script in the
+preferences or on application start if it has been selected previously.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># __init__.py</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">ControlSurface</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span> <span class="nn">.bcr_2000</span> <span class="kn">import</span> <span class="n">CustomBCR2000</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">def</span> <span class="nf">create_instance</span><span class="p">(</span><span class="n">c_instance</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ControlSurface</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">return</span> <span class="n">CustomBCR2000</span><span class="p">(</span><span class="n">c_instance</span><span class="o">=</span><span class="n">c_instance</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Whenever the import of this file, or the call of the <code>create_instance</code> function
+errors, your remote script <strong>will not</strong> be available in Live. Tail <code>Log.txt</code>
+(see <em>Getting Started</em>) to see the traceback.</p>
+<h2 id="elementsbase"><code>ElementsBase</code></h2>
+<p>With the <code>ableton.v3.control_surface.ElementsBase</code> class you define the interface to your
+hardware controls and make them accessible for your Remote Script. Therefore you need to
+inherit from the <code>ElementsBase</code> and add the control elements you want within its <code>__init__</code> function.
+You do this by calling the functions available on the <code>ElementsBase</code> instance.</p>
+<p>Each <code>add_*</code> call stores the newly created element as an attribute on
+<code>self</code>. The attribute name is derived from the <code>name</code> argument by
+lowercasing it and replacing spaces with underscores — nothing more.
+<code>add_button(13, "Shift Button")</code> and <code>add_button(13, "Shift_Button")</code>
+both expose <code>self.shift_button</code>; <code>add_button(13, "Shift")</code> would expose
+<code>self.shift</code>. Factory scripts follow the convention of naming controls
+after their physical label plus the element type
+(<code>"Play_Button"</code>, <code>"Volume_Fader"</code>, ...) so the derived attribute reads
+naturally in <code>create_mappings_function</code>.</p>
+<h3 id="factory-keyword-arguments">Factory keyword arguments</h3>
+<p>Most <code>add_*</code> methods forward unknown keyword arguments to the underlying
+element factory (<code>create_encoder</code>, <code>create_button</code>, ...). The arguments
+below are the ones you will reach for most often. Every one of them is
+optional unless marked otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td><em>(required)</em></td>
+<td>MIDI data byte 1 — the CC number or note number the element reacts to</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><em>(required)</em></td>
+<td>Logical name; also becomes the attribute name on <code>Elements</code> (lowercased, spaces → underscores)</td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td><code>global_channel</code></td>
+<td>MIDI channel (0–15). Defaults to the <code>global_channel</code> passed to <code>ElementsBase.__init__</code></td>
+</tr>
+<tr>
+<td><code>msg_type</code></td>
+<td><code>MIDI_CC_TYPE</code></td>
+<td>One of the <code>MIDI_*_TYPE</code> constants — see <em>Valid MIDI message types</em> below</td>
+</tr>
+<tr>
+<td><code>map_mode</code></td>
+<td><code>MapMode.Absolute</code></td>
+<td><em>Encoders only.</em> How incoming values are interpreted. See <em>Map modes</em></td>
+</tr>
+<tr>
+<td><code>mapping_sensitivity</code></td>
+<td><code>DEFAULT_CONTINUOUS_PARAMETER_SENSITIVITY</code> (<code>1.0</code>)</td>
+<td><em>Encoders only.</em> Multiplier applied to relative encoder deltas</td>
+</tr>
+<tr>
+<td><code>needs_takeover</code></td>
+<td><code>True</code></td>
+<td><em>Encoders only.</em> If <code>True</code>, an absolute encoder must pass through the current value before it takes control</td>
+</tr>
+<tr>
+<td><code>is_feedback_enabled</code></td>
+<td><code>False</code> for encoders, <code>True</code> for buttons</td>
+<td>Whether Live sends MIDI back to the element (for motorised faders, LED rings, ...)</td>
+</tr>
+<tr>
+<td><code>feedback_delay</code></td>
+<td><code>0</code></td>
+<td><em>Encoders only.</em> Milliseconds Live waits after sending feedback before sending again</td>
+</tr>
+<tr>
+<td><code>is_momentary</code></td>
+<td><code>True</code></td>
+<td><em>Buttons only.</em> <code>True</code> for momentary, <code>False</code> for toggle</td>
+</tr>
+<tr>
+<td><code>led_channel</code></td>
+<td><code>None</code> (uses <code>channel</code>)</td>
+<td><em>Buttons only.</em> MIDI channel used when sending feedback, if different from the input channel</td>
+</tr>
+</tbody>
+</table>
+<h3 id="functions">Functions</h3>
+<h4 id="add_encoder"><code>add_encoder</code></h4>
+<p>Create an <code>EncoderElement</code> on channel <code>channel</code> reacting to <code>identifier</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_encoder</span><span class="p">(</span><span class="mi">81</span><span class="p">,</span> <span class="s2">&quot;Encoder_1&quot;</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># accessible afterwards as elements.encoder_1</span>
+</span></code></pre></div>
+<p>Note: in <code>ableton.v2</code> the equivalent method is <code>add_encoder_element</code>. v3
+dropped the <code>_element</code> suffix on the single-element helpers but kept it
+on <code>add_sysex_element</code>.</p>
+<h4 id="add_button"><code>add_button</code></h4>
+<p>Create a <code>ButtonElement</code> on channel <code>channel</code> reacting to <code>identifier</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_button</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="s2">&quot;Play_Button&quot;</span><span class="p">,</span> <span class="n">msg_type</span><span class="o">=</span><span class="n">MIDI_NOTE_TYPE</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># accessible afterwards as elements.play_button</span>
+</span></code></pre></div>
+<h4 id="add_modifier_button"><code>add_modifier_button</code></h4>
+<p>Same as <code>add_button</code> but marks the element as a <code>PrioritizedResource</code>.
+Modifier buttons are intended to be combined with other controls via
+<code>add_modified_control</code> rather than mapped on their own.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_modifier_button</span><span class="p">(</span><span class="mi">74</span><span class="p">,</span> <span class="s2">&quot;Shift_Button&quot;</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># accessible afterwards as elements.shift_button</span>
+</span></code></pre></div>
+<h4 id="add_modified_control"><code>add_modified_control</code></h4>
+<p>Combine a base element with a modifier into a <em>virtual</em> element that is
+only active while the modifier is held. Internally this wraps the
+elements in a <code>ComboElement</code>.</p>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>control</code></td>
+<td>–</td>
+<td>The base element (single element <em>or</em> a <code>ButtonMatrixElement</code>)</td>
+</tr>
+<tr>
+<td><code>modifier</code></td>
+<td>–</td>
+<td>A modifier button created with <code>add_modifier_button</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>auto</td>
+<td>Attribute name. If omitted, a name is derived from <code>control</code> and <code>modifier</code></td>
+</tr>
+<tr>
+<td><code>is_private</code></td>
+<td><code>True</code></td>
+<td>If <code>True</code>, the element is hidden from Live's generic mapping / auto-naming</td>
+</tr>
+</tbody>
+</table>
+<p>If <code>control</code> is a <code>ButtonMatrixElement</code>, the whole matrix is wrapped —
+you get a shifted version of the entire grid, not a single combined button.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_modified_control</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">control</span><span class="o">=</span><span class="n">elements</span><span class="o">.</span><span class="n">encoder_1</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">modifier</span><span class="o">=</span><span class="n">elements</span><span class="o">.</span><span class="n">shift_button</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Encoder_1_Shifted&quot;</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># accessible afterwards as elements.encoder_1_shifted</span>
+</span></code></pre></div>
+<p>If <code>name</code> is omitted, one is derived as <code>"{control.name}_with_{modifier.name}"</code>
+(with the trailing <code>"button"</code> stripped from the modifier if present).</p>
+<h4 id="add_encoder_matrix"><code>add_encoder_matrix</code></h4>
+<p>Create a two-dimensional array of encoders in one call. Rows are
+iterables of MIDI identifiers; the matrix is exposed as a
+<code>ButtonMatrixElement</code> (encoders included) plus an attribute per cell.</p>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifiers</code></td>
+<td>–</td>
+<td>Nested list; <code>identifiers[row][col]</code> is a MIDI number</td>
+</tr>
+<tr>
+<td><code>base_name</code></td>
+<td>–</td>
+<td>Base name of the matrix; also prefix for per-cell attributes</td>
+</tr>
+<tr>
+<td><code>channels</code></td>
+<td><code>global_channel</code></td>
+<td>Either one channel or a nested list parallel to <code>identifiers</code></td>
+</tr>
+<tr>
+<td><code>**k</code></td>
+<td></td>
+<td>Forwarded to each <code>create_encoder</code> call</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_encoder_matrix</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="p">[[</span><span class="mi">81</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">83</span><span class="p">,</span> <span class="mi">84</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">86</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">88</span><span class="p">]],</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">&quot;Encoders&quot;</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># → elements.encoders               (ButtonMatrixElement, 1×8)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># → elements.encoder_0 … encoder_7  (individual EncoderElements)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># → elements.encoders_raw           (flat list of the 8 elements)</span>
+</span></code></pre></div>
+<p>For 1-D matrices (one row), the per-cell attribute is
+<code>"{sub_name}_{col}"</code> where <code>sub_name</code> is <code>base_name</code> with a trailing
+<code>"s"</code> stripped (so <code>"Encoders"</code> → <code>encoder_0</code>). For 2-D matrices the
+pattern is <code>"{row}_{sub_name}_{col}"</code>.</p>
+<h4 id="add_button_matrix"><code>add_button_matrix</code></h4>
+<p>Identical to <code>add_encoder_matrix</code> but creates <code>ButtonElement</code>s. Use this
+for pads, clip-launch grids, and button rows.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_button_matrix</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="p">[[</span><span class="mi">65</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">72</span><span class="p">]],</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">&quot;Row_1_Buttons&quot;</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># → elements.row_1_buttons          (ButtonMatrixElement)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># → elements.row_1_button_0 …       (individual ButtonElements)</span>
+</span></code></pre></div>
+<p>The <code>ableton.v3.control_surface.create_matrix_identifiers(start, stop, width, flip_rows=False)</code>
+helper is handy for chunking a contiguous range of MIDI numbers into
+rows.</p>
+<h4 id="add_submatrix"><code>add_submatrix</code></h4>
+<p>Carve out a rectangular slice of an existing matrix and expose it under
+a new name. Handy when you want to map part of a grid to one component
+and another slice to a different one.</p>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matrix</code></td>
+<td>–</td>
+<td>The source <code>ButtonMatrixElement</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>–</td>
+<td>Attribute name of the resulting slice</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>full width</td>
+<td><code>(start, stop_exclusive)</code> column range</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>full height</td>
+<td><code>(start, stop_exclusive)</code> row range</td>
+</tr>
+</tbody>
+</table>
+<h4 id="add_sysex_element"><code>add_sysex_element</code></h4>
+<p>Create a <code>SysexElement</code> that reacts to a specific SysEx header and can
+send SysEx back. Use this for identity requests or non-trivial display
+protocols.</p>
+<h4 id="add_element"><code>add_element</code></h4>
+<p>Escape hatch — hand an arbitrary factory and store the resulting element
+under the given <code>name</code>.</p>
+<h3 id="valid-midi-message-types">Valid MIDI message types</h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">MIDI_NOTE_TYPE</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">MIDI_CC_TYPE</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">MIDI_PB_TYPE</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">MIDI_SYSEX_TYPE</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># MIDI_INVALID_TYPE is only re-exported from ableton.v2.control_surface.</span>
+</span></code></pre></div>
+<h3 id="map-modes">Map modes</h3>
+<p><code>map_mode</code> controls how incoming MIDI bytes are interpreted for encoders.
+Pass a value from <code>ableton.v3.control_surface.MapMode</code>, which is a thin
+wrapper over <code>Live.MidiMap.MapMode</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>MapMode.*</code></th>
+<th>Underlying <code>Live.MidiMap.MapMode</code></th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Absolute</code></td>
+<td><code>absolute</code></td>
+<td>7-bit absolute encoders / faders (default)</td>
+</tr>
+<tr>
+<td><code>Absolute14Bit</code></td>
+<td><code>absolute_14_bit</code></td>
+<td>14-bit high-resolution absolute controllers</td>
+</tr>
+<tr>
+<td><code>AccelSignedBit</code></td>
+<td><code>relative_signed_bit</code></td>
+<td>Relative encoders using a sign bit (with Live-side acceleration)</td>
+</tr>
+<tr>
+<td><code>AccelSignedBit2</code></td>
+<td><code>relative_signed_bit2</code></td>
+<td>Variant used by some Akai hardware</td>
+</tr>
+<tr>
+<td><code>AccelBinaryOffset</code></td>
+<td><code>relative_binary_offset</code></td>
+<td>Centered around 64; deltas are value − 64</td>
+</tr>
+<tr>
+<td><code>AccelTwoCompliment</code></td>
+<td><code>relative_two_compliment</code></td>
+<td>Two's complement deltas</td>
+</tr>
+<tr>
+<td><code>LinearSignedBit</code></td>
+<td><code>relative_smooth_signed_bit</code></td>
+<td>Signed-bit without Live-side acceleration (linear)</td>
+</tr>
+<tr>
+<td><code>LinearSignedBit2</code></td>
+<td><code>relative_smooth_signed_bit2</code></td>
+<td>Linear version of SignedBit2</td>
+</tr>
+<tr>
+<td><code>LinearBinaryOffset</code></td>
+<td><code>relative_smooth_binary_offset</code></td>
+<td>Linear version of BinaryOffset</td>
+</tr>
+<tr>
+<td><code>LinearTwoCompliment</code></td>
+<td><code>relative_smooth_two_compliment</code></td>
+<td>Linear version of TwoCompliment</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Accel*</code> modes ask Live to apply its own acceleration curve on top of
+the hardware's deltas; the <code>Linear*</code> (<code>relative_smooth_*</code>) modes pass
+deltas through untouched.</p>
+<p>If your encoder "jumps" or only moves in one direction, you almost
+certainly have the wrong <code>map_mode</code>.</p>
+<h3 id="example">Example</h3>
+<p>For our example we just want to access the first encoder row and the
+first button row of the <strong>BCR2000</strong>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># elements.py</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">MIDI_CC_TYPE</span><span class="p">,</span> <span class="n">ElementsBase</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">class</span> <span class="nc">BCR2000Elements</span><span class="p">(</span><span class="n">ElementsBase</span><span class="p">):</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_encoder_matrix</span><span class="p">(</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>            <span class="p">[[</span><span class="mi">81</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">83</span><span class="p">,</span> <span class="mi">84</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">86</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">88</span><span class="p">]],</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>            <span class="s2">&quot;Encoders&quot;</span><span class="p">,</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>            <span class="n">msg_type</span><span class="o">=</span><span class="n">MIDI_CC_TYPE</span><span class="p">,</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>        <span class="p">)</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_button_matrix</span><span class="p">(</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>            <span class="p">[[</span><span class="mi">65</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">72</span><span class="p">]],</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>            <span class="s2">&quot;Row_1_Buttons&quot;</span><span class="p">,</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>            <span class="n">msg_type</span><span class="o">=</span><span class="n">MIDI_CC_TYPE</span><span class="p">,</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>            <span class="n">is_momentary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>        <span class="p">)</span>
+</span></code></pre></div>
+<h2 id="controlsurfacespecification"><code>ControlSurfaceSpecification</code></h2>
+<p>The Specification is the base configuration of your Remote Control Script. To create
+your own <code>Specification</code> you inherit from the <code>ableton.v3.control_surface.ControlSurfaceSpecification</code>
+class and set the properties you want to configure.</p>
+<p><code>ControlSurfaceSpecification</code> is a <code>types.SimpleNamespace</code> subclass, so
+you can also add any attribute your script wants to read later — it
+doesn't have to be one of the built-in slots.</p>
+<h3 id="core-properties">Core properties</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elements_type</code></td>
+<td><code>Type[ElementsBase]</code></td>
+<td><strong>Required.</strong> Your <code>ElementsBase</code> subclass</td>
+</tr>
+<tr>
+<td><code>control_surface_skin</code></td>
+<td><code>Skin</code></td>
+<td>Color palette used for LED feedback. Defaults to <code>default_skin</code></td>
+</tr>
+<tr>
+<td><code>create_mappings_function</code></td>
+<td><code>Callable[[ControlSurface], Dict[str, dict]]</code></td>
+<td>Function returning <code>{"ComponentName": {"control_name": "element_name", ...}}</code> — wires element attributes to component controls. Added in Live 11.3; not present in the older decompiled v3 spec</td>
+</tr>
+<tr>
+<td><code>component_map</code></td>
+<td><code>Dict[str, Type[Component]]</code></td>
+<td>Components to instantiate at startup. Accessible later as <code>self.component_map["ComponentName"]</code>. Added in Live 11.3 alongside <code>create_mappings_function</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="session-ring">Session ring</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>num_tracks</code></td>
+<td><code>8</code></td>
+<td>Width of the session ring</td>
+</tr>
+<tr>
+<td><code>num_scenes</code></td>
+<td><code>1</code></td>
+<td>Height of the session ring</td>
+</tr>
+<tr>
+<td><code>include_returns</code></td>
+<td><code>False</code></td>
+<td>Include return tracks in the ring</td>
+</tr>
+<tr>
+<td><code>include_master</code></td>
+<td><code>False</code></td>
+<td>Include the master track</td>
+</tr>
+<tr>
+<td><code>right_align_non_player_tracks</code></td>
+<td><code>False</code></td>
+<td>Pin return/master to the right edge</td>
+</tr>
+<tr>
+<td><code>link_session_ring_to_track_selection</code></td>
+<td><code>False</code></td>
+<td>Scroll the ring to follow Live's selected track</td>
+</tr>
+<tr>
+<td><code>link_session_ring_to_scene_selection</code></td>
+<td><code>False</code></td>
+<td>Scroll the ring to follow Live's selected scene</td>
+</tr>
+<tr>
+<td><code>session_ring_component_type</code></td>
+<td><code>SessionRingComponent</code></td>
+<td>Override for custom ring behaviour</td>
+</tr>
+<tr>
+<td><code>target_track_component_type</code></td>
+<td><code>TargetTrackComponent</code></td>
+<td>Override</td>
+</tr>
+</tbody>
+</table>
+<h3 id="device-control">Device control</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_provider_type</code></td>
+<td><code>DeviceProvider</code></td>
+<td>Override to customise which device gets controlled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auto-arm">Auto-arm</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include_auto_arming</code></td>
+<td><code>False</code></td>
+<td>Enable implicit arming for MIDI-track selection</td>
+</tr>
+<tr>
+<td><code>auto_arm_component_type</code></td>
+<td><code>AutoArmComponent</code></td>
+<td>Override</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feedback-colors">Feedback &amp; colors</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feedback_channels</code></td>
+<td><code>None</code></td>
+<td>Extra MIDI channels used for LED feedback</td>
+</tr>
+<tr>
+<td><code>playing_feedback_velocity</code></td>
+<td><code>BasicColors.ON.midi_value</code></td>
+<td>Velocity sent for playing-clip feedback</td>
+</tr>
+<tr>
+<td><code>recording_feedback_velocity</code></td>
+<td><code>BasicColors.ON.midi_value</code></td>
+<td>Velocity sent for recording-clip feedback</td>
+</tr>
+<tr>
+<td><code>background_priority</code></td>
+<td><code>LOW_PRIORITY</code></td>
+<td>Priority of the implicit background component that takes ownership of controls no component is grabbing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="identification-handshake">Identification handshake</h3>
+<p>If your controller responds to the standard <em>device identity request</em>
+SysEx, Live will delay script startup until the identity response matches.</p>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity_response_id_bytes</code></td>
+<td><code>None</code></td>
+<td>Expected manufacturer/device bytes in the reply</td>
+</tr>
+<tr>
+<td><code>custom_identity_response</code></td>
+<td><code>None</code></td>
+<td>Full custom response bytes, overrides the above</td>
+</tr>
+<tr>
+<td><code>identity_request</code></td>
+<td><code>midi.SYSEX_IDENTITY_REQUEST_MESSAGE</code></td>
+<td>Bytes Live sends to probe the device</td>
+</tr>
+<tr>
+<td><code>identity_request_delay</code></td>
+<td><code>0.0</code></td>
+<td>Seconds to wait after the port opens before probing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lifecycle-messages">Lifecycle messages</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hello_messages</code></td>
+<td><code>None</code></td>
+<td>SysEx bytes sent once on connect</td>
+</tr>
+<tr>
+<td><code>goodbye_messages</code></td>
+<td><code>None</code></td>
+<td>SysEx bytes sent on disconnect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="display">Display</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>display_specification</code></td>
+<td><code>None</code></td>
+<td>Optional <code>DisplaySpecification</code> used to drive screens / LCDs / pixel displays</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example_1">Example</h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># specification.py</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Dict</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">ControlSurface</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">ControlSurfaceSpecification</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface.components</span> <span class="kn">import</span> <span class="n">DeviceComponent</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="kn">from</span> <span class="nn">.elements</span> <span class="kn">import</span> <span class="n">BCR2000Elements</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">:</span> <span class="n">ControlSurface</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="s2">&quot;Device&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>            <span class="s2">&quot;parameter_controls&quot;</span><span class="p">:</span> <span class="s2">&quot;encoders&quot;</span><span class="p">,</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="p">},</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="p">}</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="k">class</span> <span class="nc">BCR2000Specification</span><span class="p">(</span><span class="n">ControlSurfaceSpecification</span><span class="p">):</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="n">elements_type</span> <span class="o">=</span> <span class="n">BCR2000Elements</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="n">create_mappings_function</span> <span class="o">=</span> <span class="n">create_mappings</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="n">component_map</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>        <span class="s2">&quot;Device&quot;</span><span class="p">:</span> <span class="n">DeviceComponent</span><span class="p">,</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>    <span class="p">}</span>
+</span></code></pre></div>
+<h2 id="controlsurface"><code>ControlSurface</code></h2>
+<p>The <code>ControlSurface</code> represents your controller at runtime. Live
+instantiates it once when the script is selected and disposes of it when
+the user switches to another script.</p>
+<p>A minimal subclass only has to call <code>super().__init__</code> with a
+specification instance:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># bcr_2000.py</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span> <span class="nn">logging</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">ControlSurface</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kn">from</span> <span class="nn">.specification</span> <span class="kn">import</span> <span class="n">BCR2000Specification</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="k">class</span> <span class="nc">CustomBCR2000</span><span class="p">(</span><span class="n">ControlSurface</span><span class="p">):</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c_instance</span><span class="p">):</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>            <span class="n">specification</span><span class="o">=</span><span class="n">BCR2000Specification</span><span class="p">(),</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>            <span class="n">c_instance</span><span class="o">=</span><span class="n">c_instance</span><span class="p">,</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>        <span class="p">)</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;BCR2000 remote script loaded&quot;</span><span class="p">)</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>    <span class="k">def</span> <span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="c1"># Called once, right after components are created.</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>        <span class="c1"># Override to run extra setup; access self.component_map here.</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Unlike the legacy <code>_Framework.ControlSurface</code>, the v3 base class does
+<strong>not</strong> expose a <code>log_message</code> method — use Python's standard <code>logging</code>
+module. Everything the loggers emit lands in Live's <code>Log.txt</code> (see
+<em>Getting Started</em>).</p>
+<h3 id="methods-worth-knowing">Methods worth knowing</h3>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setup()</code></td>
+<td>Override for post-init setup (register extra listeners, tweak components)</td>
+</tr>
+<tr>
+<td><code>disconnect()</code></td>
+<td>Called when the script is unloaded. Override if you hold external resources; call <code>super()</code></td>
+</tr>
+<tr>
+<td><code>show_message(msg)</code></td>
+<td>Flash a message in Live's status bar</td>
+</tr>
+<tr>
+<td><code>refresh_state()</code></td>
+<td>Re-sends the current state to the hardware (e.g. after a port reconnection)</td>
+</tr>
+<tr>
+<td><code>port_settings_changed()</code></td>
+<td>Called by Live when the user changes MIDI ports; usually you don't override this</td>
+</tr>
+<tr>
+<td><code>on_identified(response)</code></td>
+<td>Called after a successful identity-handshake. Override for post-handshake setup</td>
+</tr>
+<tr>
+<td><code>can_lock_to_devices()</code></td>
+<td>Return <code>True</code> if the script supports the blue hand / device lock</td>
+</tr>
+</tbody>
+</table>
+<h3 id="properties">Properties</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>song</code></td>
+<td>The current <code>Live.Song.Song</code>. Use this to reach the LOM</td>
+</tr>
+<tr>
+<td><code>application</code></td>
+<td>The <code>Live.Application.Application</code> singleton</td>
+</tr>
+<tr>
+<td><code>component_map</code></td>
+<td>Dict of components created from <code>specification.component_map</code> (Live 11.3+)</td>
+</tr>
+<tr>
+<td><code>elements</code></td>
+<td>Your <code>ElementsBase</code> instance (public on newer Live; <code>_elements</code> in the older decompiled v3)</td>
+</tr>
+<tr>
+<td><code>device_provider</code></td>
+<td>The object tracking which device is currently controlled</td>
+</tr>
+<tr>
+<td><code>specification</code></td>
+<td>The specification passed to <code>__init__</code></td>
+</tr>
+<tr>
+<td><code>_c_instance</code></td>
+<td>Opaque handle to Live's native side. <code>_c_instance.log_message</code>, <code>_c_instance.send_midi</code> and similar are available but almost never needed directly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="component"><code>Component</code></h2>
+<p>A <code>Component</code> is a self-contained piece of behaviour — the transport,
+the mixer, the session grid, a custom shift page. Components declare
+<em>controls</em> (not elements) as class attributes; the mapping dictionary
+returned from <code>create_mappings_function</code> wires element names from
+<code>Elements</code> onto those control attributes.</p>
+<h3 id="built-in-components">Built-in components</h3>
+<p>Live ships a catalogue of ready-made components under
+<code>ableton.v3.control_surface.components</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it maps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TransportComponent</code></td>
+<td>Play / stop / record / loop / metronome / capture MIDI</td>
+</tr>
+<tr>
+<td><code>MixerComponent</code></td>
+<td>Volumes, pans, sends, mutes, solos, arms (per track)</td>
+</tr>
+<tr>
+<td><code>SessionComponent</code></td>
+<td>Clip grid, scene launch, stop buttons</td>
+</tr>
+<tr>
+<td><code>SessionNavigationComponent</code></td>
+<td>Horizontal / vertical scrolling of the session ring</td>
+</tr>
+<tr>
+<td><code>SessionRingComponent</code></td>
+<td>Low-level session ring; usually configured, not mapped</td>
+</tr>
+<tr>
+<td><code>DeviceComponent</code></td>
+<td>Parameters of the currently targeted device</td>
+</tr>
+<tr>
+<td><code>DeviceBankNavigationComponent</code></td>
+<td>Bank switching for the targeted device</td>
+</tr>
+<tr>
+<td><code>ViewControlComponent</code></td>
+<td>Track / scene selection</td>
+</tr>
+<tr>
+<td><code>ViewToggleComponent</code></td>
+<td>Session ↔ Arrangement</td>
+</tr>
+<tr>
+<td><code>UndoRedoComponent</code></td>
+<td>Undo / redo buttons</td>
+</tr>
+<tr>
+<td><code>DrumGroupComponent</code></td>
+<td>16-pad drum rack layout</td>
+</tr>
+<tr>
+<td><code>SlicedSimplerComponent</code></td>
+<td>Sliced Simpler pad layout</td>
+</tr>
+<tr>
+<td><code>AccentComponent</code></td>
+<td>Full-velocity toggle</td>
+</tr>
+<tr>
+<td><code>AutoArmComponent</code></td>
+<td>Implicit arm follow-selection</td>
+</tr>
+</tbody>
+</table>
+<p>See the decompiled source under <code>ableton/v3/control_surface/components/</code>
+for the exact control names each one exposes. For example
+<code>TransportComponent</code> exposes (among others):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>play_button, play_toggle_button, continue_button, stop_button
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>arrangement_record_button, session_record_button, arrangement_overdub_button
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>automation_arm_button, re_enable_automation_button, capture_midi_button
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>loop_button, metronome_button
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>punch_in_button, punch_out_button
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>tap_tempo_button, nudge_up_button, nudge_down_button
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>rewind_button, fastforward_button
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>prev_cue_button, next_cue_button, set_cue_button
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>tempo_coarse_encoder, tempo_fine_encoder, arrangement_position_encoder
+</span></code></pre></div>
+<p>Any of them can be wired from <code>create_mappings_function</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">):</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="s2">&quot;Transport&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>            <span class="s2">&quot;play_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_0&quot;</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>            <span class="s2">&quot;stop_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_1&quot;</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>            <span class="s2">&quot;arrangement_record_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_2&quot;</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="p">},</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="p">}</span>
+</span></code></pre></div>
+<p>Mapping values can also be indexed references into a matrix, e.g.
+<code>"row_1_buttons_raw[0]"</code>, which pulls a single element out of the flat
+<code>_raw</code> list that <code>add_button_matrix</code> creates.</p>
+<h3 id="writing-your-own-component">Writing your own component</h3>
+<p>Inherit from <code>Component</code>, declare controls, decorate handlers.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># my_component.py</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span> <span class="nn">logging</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span> <span class="nn">ableton.v3.base</span> <span class="kn">import</span> <span class="n">listens</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">Component</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface.controls</span> <span class="kn">import</span> <span class="n">ButtonControl</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">class</span> <span class="nc">MyShiftPageComponent</span><span class="p">(</span><span class="n">Component</span><span class="p">):</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">shift_button</span> <span class="o">=</span> <span class="n">ButtonControl</span><span class="p">()</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">__on_tempo_changed</span><span class="o">.</span><span class="n">subject</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="nd">@shift_button</span><span class="o">.</span><span class="n">pressed</span>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="k">def</span> <span class="nf">shift_button</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;shift pressed&quot;</span><span class="p">)</span>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>
+</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    <span class="nd">@listens</span><span class="p">(</span><span class="s2">&quot;tempo&quot;</span><span class="p">)</span>
+</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>    <span class="k">def</span> <span class="nf">__on_tempo_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;tempo is now </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span><span class="o">.</span><span class="n">tempo</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Register the component by adding it to <code>component_map</code> and (optionally)
+wiring its controls in <code>create_mappings_function</code>.</p>
+<table>
+<thead>
+<tr>
+<th>method / property</th>
+<th>purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>song</code></td>
+<td>Live song (dependency-injected via <code>@depends(song=None)</code>)</td>
+</tr>
+<tr>
+<td><code>application</code></td>
+<td>Live application</td>
+</tr>
+<tr>
+<td><code>parent</code> / <code>is_root</code></td>
+<td>Parent component and whether this component sits at the root</td>
+</tr>
+<tr>
+<td><code>layer</code></td>
+<td>The <code>Layer</code> currently grabbing the component's controls</td>
+</tr>
+<tr>
+<td><code>set_enabled(bool)</code></td>
+<td>Enable or disable the component; disables children recursively</td>
+</tr>
+<tr>
+<td><code>is_enabled(explicit=False)</code></td>
+<td>Current enabled state</td>
+</tr>
+<tr>
+<td><code>update()</code></td>
+<td>Inherited from <code>ControlManager</code>. Override to refresh LED state when the component is enabled; the default re-sends all control states</td>
+</tr>
+<tr>
+<td><code>on_enabled_changed()</code></td>
+<td>Override to react to enable/disable transitions; the default calls <code>update()</code></td>
+</tr>
+<tr>
+<td><code>add_children(*comps)</code></td>
+<td>Register sub-components so they inherit enable/disable state</td>
+</tr>
+<tr>
+<td><code>register_slot(subject, listener, event_name)</code></td>
+<td>Attach an ad-hoc listener that is torn down with the component</td>
+</tr>
+<tr>
+<td><code>disconnect()</code></td>
+<td>Override for custom cleanup; always call <code>super().disconnect()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Component</code> does <strong>not</strong> inherit <code>log_message</code>; use Python's <code>logging</code>
+module as shown above.</p>
+<p>Available control types live in
+<code>ableton.v3.control_surface.controls</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ButtonControl</code></td>
+<td>Momentary button; <code>@button.pressed</code> / <code>@button.released</code> handlers</td>
+</tr>
+<tr>
+<td><code>ToggleButtonControl</code></td>
+<td>Toggling button; use <code>connect_property(obj, "attr")</code> for LOM booleans</td>
+</tr>
+<tr>
+<td><code>EncoderControl</code></td>
+<td>Raw encoder; <code>@encoder.value</code> handler receives the delta</td>
+</tr>
+<tr>
+<td><code>MappedControl</code></td>
+<td>Binds the element directly to a <code>Live.DeviceParameter.DeviceParameter</code></td>
+</tr>
+<tr>
+<td><code>MappedButtonControl</code></td>
+<td>Button bound to a parameter (toggle / cycle)</td>
+</tr>
+<tr>
+<td><code>InputControl</code> / <code>SendValueInputControl</code></td>
+<td>Passthrough for elements that just need raw value-in / value-out</td>
+</tr>
+<tr>
+<td><code>MappedSensitivitySettingControl</code></td>
+<td><em>Live 11.3+ only.</em> Encoder with per-parameter sensitivity tables</td>
+</tr>
+<tr>
+<td><code>control_list(control_cls, size)</code></td>
+<td>Declare an indexed list of identical controls (grids, pages)</td>
+</tr>
+<tr>
+<td><code>control_matrix(control_cls, w, h)</code></td>
+<td>2-D variant of <code>control_list</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "live-12", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>
