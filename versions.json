@@ -1,5 +1,12 @@
 [
   {
+    "version": "live-12",
+    "title": "Ableton 12",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
     "version": "live-11",
     "title": "live-11",
     "aliases": [
