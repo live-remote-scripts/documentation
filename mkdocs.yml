@@ -5,6 +5,11 @@ theme:
   palette:
     scheme: slate
   logo: assets/logo.png
+extra:
+  version:
+    provider: mike
+    default: live-12
+    alias: true
 nav:
   - About: index.md
   - Getting Started: getting_started.md

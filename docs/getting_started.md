@@ -18,14 +18,14 @@ Ableton does not publish an official SDK. The usual workflow is to read
 the decompiled Python shipped with Live and copy the patterns it uses.
 
 A maintained decompile is available at
-[AbletonLive11_MIDIRemoteScripts](https://github.com/gluon/AbletonLive11_MIDIRemoteScripts).
+[AbletonLive12_MIDIRemoteScripts](https://github.com/gluon/AbletonLive12_MIDIRemoteScripts).
 Clone it somewhere and keep it open while you code — this documentation
 assumes you can grep it when a signature is missing.
 
 The same files ship inside the Live app bundle. On macOS they live in:
 
 ```
-/Applications/Ableton Live 11 Suite.app/Contents/App-Resources/MIDI Remote Scripts/
+/Applications/Ableton Live 12 Suite.app/Contents/App-Resources/MIDI Remote Scripts/
 ```
 
 The files there are compiled `.pyc`; the decompiled repo is easier to read.
@@ -77,11 +77,11 @@ Python host, ends up here.
 
 | OS      | Path                                                           |
 |---------|----------------------------------------------------------------|
-| macOS   | `~/Library/Preferences/Ableton/Live 11.x.y/Preferences/Log.txt` |
-| Windows | `%USERPROFILE%\AppData\Roaming\Ableton\Live 11.x.y\Preferences\Log.txt` |
+| macOS   | `~/Library/Preferences/Ableton/Live 12.x.y/Preferences/Log.txt` |
+| Windows | `%USERPROFILE%\AppData\Roaming\Ableton\Live 12.x.y\Preferences\Log.txt` |
 
 ```bash
-tail -f "$HOME/Library/Preferences/Ableton/Live 11.3.21/Preferences/Log.txt"
+tail -f "$HOME/Library/Preferences/Ableton/Live 12.0.5/Preferences/Log.txt"
 ```
 
 The `11.x.y` part changes with every Live patch release; the directory

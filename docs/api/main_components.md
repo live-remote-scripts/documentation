@@ -208,6 +208,15 @@ Create a `SysexElement` that reacts to a specific SysEx header and can
 send SysEx back. Use this for identity requests or non-trivial display
 protocols.
 
+#### `add_sysex_display_line`
+
+Create a paired `SysexElement` + `DisplayLineElement` representing a
+single line of a hardware display that is addressed via SysEx. The
+`DisplayLineElement` is what display renderers write text into; the
+underlying SysEx sender is wrapped automatically. Takes the same
+`identifier` / `name` / `send_message_generator` triple as
+`add_sysex_element`, plus an optional `default_formatting`.
+
 #### `add_element`
 
 Escape hatch — hand an arbitrary factory and store the resulting element
@@ -295,8 +304,8 @@ doesn't have to be one of the built-in slots.
 |----------------------------|------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | `elements_type`            | `Type[ElementsBase]`                           | **Required.** Your `ElementsBase` subclass                                                                                        |
 | `control_surface_skin`     | `Skin`                                         | Color palette used for LED feedback. Defaults to `default_skin`                                                                   |
-| `create_mappings_function` | `Callable[[ControlSurface], Dict[str, dict]]`  | Function returning `{"ComponentName": {"control_name": "element_name", ...}}` — wires element attributes to component controls. Added in Live 11.3; not present in the older decompiled v3 spec |
-| `component_map`            | `Dict[str, Type[Component]]`                   | Components to instantiate at startup. Accessible later as `self.component_map["ComponentName"]`. Added in Live 11.3 alongside `create_mappings_function` |
+| `create_mappings_function` | `Callable[[ControlSurface], Dict[str, dict]]`  | Function returning `{"ComponentName": {"control_name": "element_name", ...}}` — wires element attributes to component controls. Defaults to `lambda *x: {}` |
+| `component_map`            | `Dict[str, Type[Component]]`                   | Components to instantiate at startup. Accessible later as `self.component_map["ComponentName"]`. Defaults to `{}`                                       |
 
 ### Session ring
 
@@ -307,16 +316,21 @@ doesn't have to be one of the built-in slots.
 | `include_returns`                           | `False` | Include return tracks in the ring                                |
 | `include_master`                            | `False` | Include the master track                                         |
 | `right_align_non_player_tracks`             | `False` | Pin return/master to the right edge                              |
+| `snap_track_offset`                         | `False` | Snap the track offset to multiples of `num_tracks`               |
 | `link_session_ring_to_track_selection`      | `False` | Scroll the ring to follow Live's selected track                  |
 | `link_session_ring_to_scene_selection`      | `False` | Scroll the ring to follow Live's selected scene                  |
 | `session_ring_component_type`               | `SessionRingComponent` | Override for custom ring behaviour                      |
 | `target_track_component_type`               | `TargetTrackComponent` | Override                                                 |
 
-### Device control
+### Device & parameter control
 
-| property                | default            | description                                           |
-|-------------------------|--------------------|-------------------------------------------------------|
-| `device_provider_type`  | `DeviceProvider`   | Override to customise which device gets controlled    |
+| property                           | default                                     | description                                           |
+|------------------------------------|---------------------------------------------|-------------------------------------------------------|
+| `device_provider_type`             | `DeviceProvider`                            | Override to customise which device gets controlled    |
+| `parameter_bank_definitions`       | `BANK_DEFINITIONS`                          | Per-device bank layouts for parameter banking         |
+| `parameter_bank_size`              | `DEFAULT_BANK_SIZE`                         | Number of parameters per bank                         |
+| `continuous_parameter_sensitivity` | `DEFAULT_CONTINUOUS_PARAMETER_SENSITIVITY`  | Default sensitivity multiplier for continuous params  |
+| `quantized_parameter_sensitivity`  | `DEFAULT_QUANTIZED_PARAMETER_SENSITIVITY`   | Default sensitivity multiplier for quantized params   |
 
 ### Auto-arm
 
@@ -348,16 +362,18 @@ SysEx, Live will delay script startup until the identity response matches.
 
 ### Lifecycle messages
 
-| property           | default | description                                             |
-|--------------------|---------|---------------------------------------------------------|
-| `hello_messages`   | `None`  | SysEx bytes sent once on connect                        |
-| `goodbye_messages` | `None`  | SysEx bytes sent on disconnect                          |
+| property                     | default | description                                                                   |
+|------------------------------|---------|-------------------------------------------------------------------------------|
+| `hello_messages`             | `None`  | SysEx bytes sent once on connect                                              |
+| `goodbye_messages`           | `None`  | SysEx bytes sent on disconnect                                                |
+| `send_goodbye_messages_last` | `True`  | Hold the goodbye SysEx until all other teardown messages have been sent out   |
+| `recording_method_type`      | `BasicRecordingMethod` | Override to customise the behaviour of `session_record_button` and friends |
 
 ### Display
 
-| property                | default | description                                                                     |
-|-------------------------|---------|---------------------------------------------------------------------------------|
-| `display_specification` | `None`  | Optional `DisplaySpecification` used to drive screens / LCDs / pixel displays   |
+| property                | default                   | description                                                                     |
+|-------------------------|---------------------------|---------------------------------------------------------------------------------|
+| `display_specification` | `DisplaySpecification()`  | `DisplaySpecification` used to drive screens / LCDs / pixel displays. Replace with your own subclass; the default is a no-op |
 
 ### Example
 
@@ -466,22 +482,43 @@ returned from `create_mappings_function` wires element names from
 Live ships a catalogue of ready-made components under
 `ableton.v3.control_surface.components`:
 
-| Component                   | What it maps                                            |
-|-----------------------------|---------------------------------------------------------|
-| `TransportComponent`        | Play / stop / record / loop / metronome / capture MIDI  |
-| `MixerComponent`            | Volumes, pans, sends, mutes, solos, arms (per track)    |
-| `SessionComponent`          | Clip grid, scene launch, stop buttons                   |
-| `SessionNavigationComponent`| Horizontal / vertical scrolling of the session ring     |
-| `SessionRingComponent`      | Low-level session ring; usually configured, not mapped  |
-| `DeviceComponent`           | Parameters of the currently targeted device             |
-| `DeviceBankNavigationComponent` | Bank switching for the targeted device              |
-| `ViewControlComponent`      | Track / scene selection                                 |
-| `ViewToggleComponent`       | Session ↔ Arrangement                                  |
-| `UndoRedoComponent`         | Undo / redo buttons                                     |
-| `DrumGroupComponent`        | 16-pad drum rack layout                                 |
-| `SlicedSimplerComponent`    | Sliced Simpler pad layout                               |
-| `AccentComponent`           | Full-velocity toggle                                    |
-| `AutoArmComponent`          | Implicit arm follow-selection                           |
+| Component                        | What it maps                                            |
+|----------------------------------|---------------------------------------------------------|
+| `TransportComponent`             | Play / stop / record / loop / metronome / capture MIDI  |
+| `RecordingComponent`             | Session- / arrangement-record logic driven by `recording_method_type` |
+| `MixerComponent`                 | Volumes, pans, sends, mutes, solos, arms (per track)    |
+| `SessionComponent`               | Clip grid, scene launch, stop buttons                   |
+| `SessionNavigationComponent`     | Horizontal / vertical scrolling of the session ring     |
+| `SessionRingComponent`           | Low-level session ring; usually configured, not mapped  |
+| `SessionOverviewComponent`       | Zoomed-out overview of the session grid                 |
+| `DeviceComponent`                | Parameters of the currently targeted device             |
+| `DeviceBankNavigationComponent`  | Bank switching for the targeted device                  |
+| `DeviceParametersComponent`      | Lower-level parameter list for a device                 |
+| `ActiveParameterComponent`       | Tracks whichever parameter was last touched             |
+| `ViewControlComponent`           | Track / scene selection                                 |
+| `ViewToggleComponent`            | Session ↔ Arrangement                                  |
+| `UndoRedoComponent`              | Undo / redo buttons                                     |
+| `DrumGroupComponent`             | 16-pad drum rack layout                                 |
+| `DrumGroupScrollComponent`       | Scroll / jump the drum pad window                       |
+| `SlicedSimplerComponent`         | Sliced Simpler pad layout                               |
+| `AccentComponent`                | Full-velocity toggle                                    |
+| `AutoArmComponent`               | Implicit arm follow-selection                           |
+| `InstrumentFinderComponent`      | Keeps track of the currently selected drum / Simpler instrument on the target track |
+| `ClipboardComponent`             | Copy / paste / duplicate for the selected clip          |
+| `NoteEditorComponent`            | MIDI note editing surface                               |
+| `StepSequenceComponent`          | Step-sequencer wrapper over `NoteEditorComponent`       |
+| `LoopSelectorComponent`          | Select the visible loop region within a MIDI clip       |
+| `PlayheadComponent`              | Draws the playing-clip position onto a button row       |
+| `GridResolutionComponent`        | Changes the grid resolution of the step sequencer       |
+| `PaginatorComponent`             | Pages `NoteEditorComponent` / `StepSequenceComponent`   |
+| `ClipActionsComponent`           | Quantise / delete / duplicate actions on a clip         |
+| `ClipSlotComponent`              | Single clip-slot view used inside `SessionComponent`    |
+| `SimpleDeviceNavigationComponent`| Next / previous device on the target track              |
+
+The MIDI-editing cluster (`NoteEditor`, `StepSequence`, `LoopSelector`,
+`Playhead`, `GridResolution`, `Paginator`) is new in Live 12 and is
+what you reach for when your controller has a clip / step-sequencing
+page.
 
 See the decompiled source under `ableton/v3/control_surface/components/`
 for the exact control names each one exposes. For example
@@ -579,6 +616,8 @@ Available control types live in
 | `MappedControl`                      | Binds the element directly to a `Live.DeviceParameter.DeviceParameter` |
 | `MappedButtonControl`                | Button bound to a parameter (toggle / cycle)                          |
 | `InputControl` / `SendValueInputControl` | Passthrough for elements that just need raw value-in / value-out  |
-| `MappedSensitivitySettingControl`    | *Live 11.3+ only.* Encoder with per-parameter sensitivity tables      |
+| `MappedSensitivitySettingControl`    | Encoder with per-parameter sensitivity tables                         |
+| `PlayableControl`                    | Pads/keys that forward note input while idle                          |
+| `SendValueControl`                   | Output-only control (LED strips, meters) with no input handling       |
 | `control_list(control_cls, size)`    | Declare an indexed list of identical controls (grids, pages)          |
 | `control_matrix(control_cls, w, h)`  | 2-D variant of `control_list`                                         |
