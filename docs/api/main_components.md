@@ -91,10 +91,6 @@ elements.add_encoder(81, "Encoder_1")
 # accessible afterwards as elements.encoder_1
 ```
 
-Note: in `ableton.v2` the equivalent method is `add_encoder_element`. v3
-dropped the `_element` suffix on the single-element helpers but kept it
-on `add_sysex_element`.
-
 #### `add_button`
 
 Create a `ButtonElement` on channel `channel` reacting to `identifier`.
@@ -140,19 +136,25 @@ elements.add_modified_control(
 # accessible afterwards as elements.encoder_1_shifted
 ```
 
-If `name` is omitted, one is derived as `"{control.name}_with_{modifier.name}"`
-(with the trailing `"button"` stripped from the modifier if present).
+If `name` is omitted, one is derived as
+`"{control.name}_{With|with}_{modifier.name}"`. The preposition is
+`With` if `control.name` contains any uppercase letter, otherwise
+`with`. If the modifier's name ends in `button` (case-insensitive), its
+last seven characters (`"_Button"`) are dropped. For example,
+`Encoder_1` + `Shift_Button` → `Encoder_1_With_Shift`, exposed as
+`elements.encoder_1_with_shift`.
 
 #### `add_encoder_matrix`
 
 Create a two-dimensional array of encoders in one call. Rows are
 iterables of MIDI identifiers; the matrix is exposed as a
-`ButtonMatrixElement` (encoders included) plus an attribute per cell.
+`ButtonMatrixElement` (encoders included) plus a flat `_raw` list of
+its cells.
 
 | argument        | default           | description                                                     |
 |-----------------|-------------------|-----------------------------------------------------------------|
 | `identifiers`   | –                 | Nested list; `identifiers[row][col]` is a MIDI number           |
-| `base_name`     | –                 | Base name of the matrix; also prefix for per-cell attributes    |
+| `base_name`     | –                 | Name of the matrix; also the base for the cells' `.name`        |
 | `channels`      | `global_channel`  | Either one channel or a nested list parallel to `identifiers`   |
 | `**k`           |                   | Forwarded to each `create_encoder` call                         |
 
@@ -162,14 +164,20 @@ elements.add_encoder_matrix(
     "Encoders",
 )
 # → elements.encoders               (ButtonMatrixElement, 1×8)
-# → elements.encoder_0 … encoder_7  (individual EncoderElements)
 # → elements.encoders_raw           (flat list of the 8 elements)
 ```
 
-For 1-D matrices (one row), the per-cell attribute is
-`"{sub_name}_{col}"` where `sub_name` is `base_name` with a trailing
-`"s"` stripped (so `"Encoders"` → `encoder_0`). For 2-D matrices the
-pattern is `"{row}_{sub_name}_{col}"`.
+No attribute is created per cell. To map a single cell, use an indexed
+reference into the raw list such as `"encoders_raw[0]"`.
+
+Each cell still gets an element `.name` (shown in Live and in
+`Log.txt`). For 1-D matrices (one row) it is `"{sub_name}_{col}"`, where
+`sub_name` is `base_name` with a trailing `"s"` stripped (so
+`"Encoders"` → `Encoder_0`). For 2-D matrices it is
+`"{col}_{sub_name}_{row}"`. Both `add_encoder_matrix` and
+`add_button_matrix` are thin wrappers over the generic
+`add_matrix(identifiers, base_name, channels=None, element_factory=None,
+name_factory=None, is_private=False, **k)`.
 
 #### `add_button_matrix`
 
@@ -182,7 +190,7 @@ elements.add_button_matrix(
     "Row_1_Buttons",
 )
 # → elements.row_1_buttons          (ButtonMatrixElement)
-# → elements.row_1_button_0 …       (individual ButtonElements)
+# → elements.row_1_buttons_raw      (flat list of the 8 ButtonElements)
 ```
 
 The `ableton.v3.control_surface.create_matrix_identifiers(start, stop, width, flip_rows=False)`
@@ -305,7 +313,7 @@ doesn't have to be one of the built-in slots.
 | `elements_type`            | `Type[ElementsBase]`                           | **Required.** Your `ElementsBase` subclass                                                                                        |
 | `control_surface_skin`     | `Skin`                                         | Color palette used for LED feedback. Defaults to `default_skin`                                                                   |
 | `create_mappings_function` | `Callable[[ControlSurface], Dict[str, dict]]`  | Function returning `{"ComponentName": {"control_name": "element_name", ...}}` — wires element attributes to component controls. Defaults to `lambda *x: {}` |
-| `component_map`            | `Dict[str, Type[Component]]`                   | Components to instantiate at startup. Accessible later as `self.component_map["ComponentName"]`. Defaults to `{}`                                       |
+| `component_map`            | `Dict[str, Type[Component]]`                   | *Additional* named components (your own, or overrides of built-ins). Merged over the [built-in names](#built-in-component-names). Defaults to `{}` |
 
 ### Session ring
 
@@ -351,7 +359,11 @@ doesn't have to be one of the built-in slots.
 ### Identification handshake
 
 If your controller responds to the standard *device identity request*
-SysEx, Live will delay script startup until the identity response matches.
+SysEx, set one of the response properties below. Components are still
+created at startup either way; what waits for a matching identity
+response is the `hello_messages`, the state refresh to the hardware,
+the session ring and auto-arm. Auto-arm (`include_auto_arming`) only
+works when an identity response is configured.
 
 | property                         | default                             | description                                           |
 |----------------------------------|-------------------------------------|-------------------------------------------------------|
@@ -385,7 +397,6 @@ from ableton.v3.control_surface import (
     ControlSurface,
     ControlSurfaceSpecification,
 )
-from ableton.v3.control_surface.components import DeviceComponent
 from .elements import BCR2000Elements
 
 
@@ -400,10 +411,13 @@ def create_mappings(_: ControlSurface) -> Dict[str, dict]:
 class BCR2000Specification(ControlSurfaceSpecification):
     elements_type = BCR2000Elements
     create_mappings_function = create_mappings
-    component_map = {
-        "Device": DeviceComponent,
-    }
 ```
+
+`"Device"` is a built-in name, so it needs no `component_map` entry.
+Don't register `"Device": DeviceComponent` yourself: the built-in entry
+is pre-configured with this specification's `parameter_bank_definitions`,
+`parameter_bank_size` and sensitivity settings, and a bare
+`DeviceComponent` would discard them.
 
 ## `ControlSurface`
 
@@ -411,8 +425,10 @@ The `ControlSurface` represents your controller at runtime. Live
 instantiates it once when the script is selected and disposes of it when
 the user switches to another script.
 
-A minimal subclass only has to call `super().__init__` with a
-specification instance:
+A minimal subclass only has to call `super().__init__` with the
+specification *class* (not an instance — on an instance
+`create_mappings_function` becomes a bound method and receives an extra
+argument):
 
 ```python
 # bcr_2000.py
@@ -429,14 +445,16 @@ class CustomBCR2000(ControlSurface):
 
     def __init__(self, c_instance):
         super().__init__(
-            specification=BCR2000Specification(),
+            specification=BCR2000Specification,
             c_instance=c_instance,
         )
         logger.info("BCR2000 remote script loaded")
 
     def setup(self):
-        # Called once, right after components are created.
-        # Override to run extra setup; access self.component_map here.
+        # Called once from ControlSurface.__init__. The base implementation
+        # creates the components named in create_mappings_function and
+        # wires their layers, so call it first; after it returns,
+        # self.component_map["..."] holds the configured components.
         super().setup()
 ```
 
@@ -449,7 +467,7 @@ module. Everything the loggers emit lands in Live's `Log.txt` (see
 
 | method                      | purpose                                                                                        |
 |-----------------------------|------------------------------------------------------------------------------------------------|
-| `setup()`                   | Override for post-init setup (register extra listeners, tweak components)                      |
+| `setup()`                   | Builds the components and modes from `create_mappings_function`. Override to add extra setup after `super().setup()` |
 | `disconnect()`              | Called when the script is unloaded. Override if you hold external resources; call `super()`    |
 | `show_message(msg)`         | Flash a message in Live's status bar                                                           |
 | `refresh_state()`           | Re-sends the current state to the hardware (e.g. after a port reconnection)                    |
@@ -463,8 +481,8 @@ module. Everything the loggers emit lands in Live's `Log.txt` (see
 |--------------------|----------------------------------------------------------------|
 | `song`             | The current `Live.Song.Song`. Use this to reach the LOM        |
 | `application`      | The `Live.Application.Application` singleton                   |
-| `component_map`    | Dict of components created from `specification.component_map` (Live 11.3+) |
-| `elements`         | Your `ElementsBase` instance (public on newer Live; `_elements` in the older decompiled v3) |
+| `component_map`    | `ComponentMap` of every named component: the built-ins plus `specification.component_map`. Entries are created lazily on first access |
+| `elements`         | Your `ElementsBase` instance                                   |
 | `device_provider`  | The object tracking which device is currently controlled       |
 | `specification`    | The specification passed to `__init__`                         |
 | `_c_instance`      | Opaque handle to Live's native side. `_c_instance.log_message`, `_c_instance.send_midi` and similar are available but almost never needed directly |
@@ -503,55 +521,88 @@ Live ships a catalogue of ready-made components under
 | `SlicedSimplerComponent`         | Sliced Simpler pad layout                               |
 | `AccentComponent`                | Full-velocity toggle                                    |
 | `AutoArmComponent`               | Implicit arm follow-selection                           |
-| `InstrumentFinderComponent`      | Keeps track of the currently selected drum / Simpler instrument on the target track |
+| `InstrumentFinderComponent`      | Keeps track of the currently selected drum / Simpler instrument on the target track. Imported from `ableton.v3.control_surface`, not `.components` |
 | `ClipboardComponent`             | Copy / paste / duplicate for the selected clip          |
 | `NoteEditorComponent`            | MIDI note editing surface                               |
 | `StepSequenceComponent`          | Step-sequencer wrapper over `NoteEditorComponent`       |
 | `LoopSelectorComponent`          | Select the visible loop region within a MIDI clip       |
 | `PlayheadComponent`              | Draws the playing-clip position onto a button row       |
 | `GridResolutionComponent`        | Changes the grid resolution of the step sequencer       |
-| `PaginatorComponent`             | Pages `NoteEditorComponent` / `StepSequenceComponent`   |
+| `Paginator` / `NoteEditorPaginator` | Pages `NoteEditorComponent` / `StepSequenceComponent` (helper objects, not `Component` subclasses) |
 | `ClipActionsComponent`           | Quantise / delete / duplicate actions on a clip         |
 | `ClipSlotComponent`              | Single clip-slot view used inside `SessionComponent`    |
 | `SimpleDeviceNavigationComponent`| Next / previous device on the target track              |
 
 The MIDI-editing cluster (`NoteEditor`, `StepSequence`, `LoopSelector`,
-`Playhead`, `GridResolution`, `Paginator`) is new in Live 12 and is
-what you reach for when your controller has a clip / step-sequencing
-page.
+`Playhead`, `GridResolution`, `Paginator`) is what you reach for when
+your controller has a clip / step-sequencing page.
+
+### Built-in component names
+
+`ControlSurface.component_map` comes pre-filled with these names, so
+you can use them as keys in `create_mappings_function` without
+registering anything:
+
+```
+Accent, Active_Parameter, Clip_Actions, Device, Device_Navigation,
+Drum_Group, Mixer, Modifier_Background, Recording, Session,
+Session_Navigation, Session_Overview, Sliced_Simpler,
+Translating_Background, Transport, Undo_Redo, View_Based_Recording,
+View_Control, View_Toggle
+```
+
+`Background` and `Target_Track` are added during `setup()`. Some
+entries (`Device`, `Recording`, `View_Based_Recording`,
+`Session_Navigation`) are pre-configured from the specification, so
+override them in `specification.component_map` only when you really
+need a different class. The components are created lazily, on first
+access, with `is_enabled=False`; `setup()` enables the ones that appear
+in the mappings unless the section contains `"enable": False`.
+
+### Control names
 
 See the decompiled source under `ableton/v3/control_surface/components/`
 for the exact control names each one exposes. For example
-`TransportComponent` exposes (among others):
+`TransportComponent` exposes:
 
 ```
-play_button, play_toggle_button, continue_button, stop_button
-arrangement_record_button, session_record_button, arrangement_overdub_button
+play_button, play_toggle_button, play_pause_button, stop_button
 automation_arm_button, re_enable_automation_button, capture_midi_button
 loop_button, metronome_button
 punch_in_button, punch_out_button
 tap_tempo_button, nudge_up_button, nudge_down_button
 rewind_button, fastforward_button
 prev_cue_button, next_cue_button, set_cue_button
-tempo_coarse_encoder, tempo_fine_encoder, arrangement_position_encoder
+record_quantize_button
+tempo_coarse_encoder, tempo_fine_encoder
+arrangement_position_encoder, loop_start_encoder
 ```
 
-Any of them can be wired from `create_mappings_function`:
+The record buttons are not on `TransportComponent` but on
+`RecordingComponent` (built-in name `"Recording"`):
+
+```
+session_record_button, session_overdub_button
+arrangement_record_button, arrangement_overdub_button
+new_button
+```
+
+Any of them can be wired from `create_mappings_function`. To map single
+cells of a matrix, use indexed references into the flat `_raw` list
+that `add_button_matrix` creates:
 
 ```python
 def create_mappings(_):
     return {
         "Transport": {
-            "play_button": "row_1_button_0",
-            "stop_button": "row_1_button_1",
-            "arrangement_record_button": "row_1_button_2",
+            "play_button": "row_1_buttons_raw[0]",
+            "stop_button": "row_1_buttons_raw[1]",
+        },
+        "Recording": {
+            "arrangement_record_button": "row_1_buttons_raw[2]",
         },
     }
 ```
-
-Mapping values can also be indexed references into a matrix, e.g.
-`"row_1_buttons_raw[0]"`, which pulls a single element out of the flat
-`_raw` list that `add_button_matrix` creates.
 
 ### Writing your own component
 
@@ -619,5 +670,5 @@ Available control types live in
 | `MappedSensitivitySettingControl`    | Encoder with per-parameter sensitivity tables                         |
 | `PlayableControl`                    | Pads/keys that forward note input while idle                          |
 | `SendValueControl`                   | Output-only control (LED strips, meters) with no input handling       |
-| `control_list(control_cls, size)`    | Declare an indexed list of identical controls (grids, pages)          |
-| `control_matrix(control_cls, w, h)`  | 2-D variant of `control_list`                                         |
+| `control_list(control_type, control_count)` | Declare an indexed list of identical controls (grids, pages). Extra kwargs are forwarded to each control |
+| `control_matrix(control_type, **k)`  | 2-D variant of `control_list`; its dimensions come from the matrix element it is mapped to |

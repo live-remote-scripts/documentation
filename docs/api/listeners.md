@@ -9,8 +9,12 @@ events instead of polling. The decorators live in `ableton.v3.base`.
 Subscribe to a single named event on a single subject.
 
 ```python
+import logging
+
 from ableton.v3.base import listens
 from ableton.v3.control_surface import Component
+
+logger = logging.getLogger(__name__)
 
 
 class TempoReporter(Component):
@@ -21,8 +25,11 @@ class TempoReporter(Component):
 
     @listens("tempo")
     def __on_tempo_changed(self):
-        self.log_message(f"tempo is now {self.song.tempo}")
+        logger.info("tempo is now %s", self.song.tempo)
 ```
+
+v3 components have no `log_message` method; use Python's `logging`
+module, whose output lands in `Log.txt`.
 
 A few rules of thumb:
 
@@ -67,7 +74,12 @@ Subscribe to the *same* event on many subjects at once. The handler is
 invoked once per subject, with the subject as its argument.
 
 ```python
+import logging
+
 from ableton.v3.base import listens_group
+from ableton.v3.control_surface import Component
+
+logger = logging.getLogger(__name__)
 
 
 class ArmWatcher(Component):
@@ -78,25 +90,30 @@ class ArmWatcher(Component):
 
     @listens_group("arm")
     def __on_arm_changed(self, track):
-        self.log_message(f"{track.name}.arm = {track.arm}")
+        logger.info("%s.arm = %s", track.name, track.arm)
 ```
 
 Use `replace_subjects([...])` to swap the whole set of subjects — for
-example when the number of tracks changes.
+example when the number of tracks changes. `replace_subjects` also takes
+an optional iterable of identifiers; when given, the handler receives
+the identifier instead of the subject (the factory scripts pass
+`count()` to get the index).
 
 ## `@listenable_property`
 
 Turn a property on one of *your* objects into something others can
 subscribe to with `@listens`. Call `notify_<name>()` after the value
-changes.
+changes. The class must inherit from `EventObject` (`Component` already
+does) — its metaclass generates the `notify_<name>` methods.
 
 ```python
-from ableton.v3.base import listenable_property
+from ableton.v3.base import EventObject, listenable_property
 
 
-class ShiftPage:
+class ShiftPage(EventObject):
 
-    def __init__(self):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
         self._active = False
 
     @listenable_property

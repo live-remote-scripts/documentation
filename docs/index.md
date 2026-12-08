@@ -29,11 +29,11 @@ current path for new scripts. The `ableton.v2` framework and
 `pushbase` are intentionally out of scope; they are still used by
 factory scripts, but new projects should target v3.
 
-Live 12 fully realises the `v3` framework introduced in Live 11:
-`create_mappings_function`, `component_map`, a packaged `mode/`
-system, and a large set of MIDI-editing components
-(`note_editor`, `step_sequence`, `loop_selector`, `playhead`, ...)
-are now first-class.
+The `v3` framework was introduced during the Live 11 cycle and is the
+basis of the Live 12 factory scripts: `create_mappings_function`,
+`component_map`, a packaged `mode/` system, and a large set of
+MIDI-editing components (`note_editor`, `step_sequence`,
+`loop_selector`, `playhead`, ...).
 
 Special thanks to [gabrielyshay](https://github.com/ggyshay) for his article on [how to make a control surface for Ableton](https://gabrielyshay.medium.com/how-to-make-a-control-surface-for-ableton-56360a0e7a2f)
 which truly helped me out on getting started with writing my own custom script and therefore this documentation.

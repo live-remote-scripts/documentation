@@ -7,11 +7,10 @@ is injected into the Python interpreter by the host and has no source in
 the decompiled bindings. Everything in `ableton.v3` ultimately drives
 the LOM.
 
-Julien Bayle maintains an exhaustive LOM reference at
-[structure-void.com/PythonLiveAPI_documentation](https://structure-void.com/PythonLiveAPI_documentation/)
-and the HTML cheat sheets shipped by Ableton:
-`/Applications/Ableton Live 11 Suite.app/Contents/App-Resources/Core Library/Resources/LiveModule.html`
-(macOS). Use those as your field reference; this page only covers the
+Julien Bayle maintains an exhaustive LOM reference for Live 9–12 at
+[midiremotescripts.structure-void.com](https://midiremotescripts.structure-void.com/)
+(see the *LOM map* guide and the `Live.*` pages of the Live 12
+reference). Use it as your field reference; this page only covers the
 access patterns that are specific to Remote Scripts.
 
 ## Entry points
@@ -35,10 +34,9 @@ song.view.selected_track      # currently selected track
 song.view.selected_scene      # currently selected scene
 ```
 
-In Components you should always use `self.song` — it is dependency-
-injected and reflects any session-ring linking the specification set
-up. Avoid importing and calling `Live.Application.get_application()`
-directly from a component.
+In Components, prefer `self.song` and `self.application` over reaching
+for module-level globals. `self.song` is dependency-injected by the
+control surface, which keeps components decoupled and testable.
 
 ## Reaching parts of the tree
 
