@@ -659,6 +659,24 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#built-in-component-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Built-in component names
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Control names
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#writing-your-own-component" class="md-nav__link">
     <span class="md-ellipsis">
       Writing your own component
@@ -1090,6 +1108,24 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#built-in-component-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Built-in component names
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Control names
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#writing-your-own-component" class="md-nav__link">
     <span class="md-ellipsis">
       Writing your own component
@@ -1262,9 +1298,6 @@ optional unless marked otherwise.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_encoder</span><span class="p">(</span><span class="mi">81</span><span class="p">,</span> <span class="s2">&quot;Encoder_1&quot;</span><span class="p">)</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># accessible afterwards as elements.encoder_1</span>
 </span></code></pre></div>
-<p>Note: in <code>ableton.v2</code> the equivalent method is <code>add_encoder_element</code>. v3
-dropped the <code>_element</code> suffix on the single-element helpers but kept it
-on <code>add_sysex_element</code>.</p>
 <h4 id="add_button"><code>add_button</code></h4>
 <p>Create a <code>ButtonElement</code> on channel <code>channel</code> reacting to <code>identifier</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">elements</span><span class="o">.</span><span class="n">add_button</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="s2">&quot;Play_Button&quot;</span><span class="p">,</span> <span class="n">msg_type</span><span class="o">=</span><span class="n">MIDI_NOTE_TYPE</span><span class="p">)</span>
@@ -1321,12 +1354,18 @@ you get a shifted version of the entire grid, not a single combined button.</p>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1"># accessible afterwards as elements.encoder_1_shifted</span>
 </span></code></pre></div>
-<p>If <code>name</code> is omitted, one is derived as <code>"{control.name}_with_{modifier.name}"</code>
-(with the trailing <code>"button"</code> stripped from the modifier if present).</p>
+<p>If <code>name</code> is omitted, one is derived as
+<code>"{control.name}_{With|with}_{modifier.name}"</code>. The preposition is
+<code>With</code> if <code>control.name</code> contains any uppercase letter, otherwise
+<code>with</code>. If the modifier's name ends in <code>button</code> (case-insensitive), its
+last seven characters (<code>"_Button"</code>) are dropped. For example,
+<code>Encoder_1</code> + <code>Shift_Button</code> → <code>Encoder_1_With_Shift</code>, exposed as
+<code>elements.encoder_1_with_shift</code>.</p>
 <h4 id="add_encoder_matrix"><code>add_encoder_matrix</code></h4>
 <p>Create a two-dimensional array of encoders in one call. Rows are
 iterables of MIDI identifiers; the matrix is exposed as a
-<code>ButtonMatrixElement</code> (encoders included) plus an attribute per cell.</p>
+<code>ButtonMatrixElement</code> (encoders included) plus a flat <code>_raw</code> list of
+its cells.</p>
 <table>
 <thead>
 <tr>
@@ -1344,7 +1383,7 @@ iterables of MIDI identifiers; the matrix is exposed as a
 <tr>
 <td><code>base_name</code></td>
 <td>–</td>
-<td>Base name of the matrix; also prefix for per-cell attributes</td>
+<td>Name of the matrix; also the base for the cells' <code>.name</code></td>
 </tr>
 <tr>
 <td><code>channels</code></td>
@@ -1363,13 +1402,18 @@ iterables of MIDI identifiers; the matrix is exposed as a
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">&quot;Encoders&quot;</span><span class="p">,</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># → elements.encoders               (ButtonMatrixElement, 1×8)</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># → elements.encoder_0 … encoder_7  (individual EncoderElements)</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># → elements.encoders_raw           (flat list of the 8 elements)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># → elements.encoders_raw           (flat list of the 8 elements)</span>
 </span></code></pre></div>
-<p>For 1-D matrices (one row), the per-cell attribute is
-<code>"{sub_name}_{col}"</code> where <code>sub_name</code> is <code>base_name</code> with a trailing
-<code>"s"</code> stripped (so <code>"Encoders"</code> → <code>encoder_0</code>). For 2-D matrices the
-pattern is <code>"{row}_{sub_name}_{col}"</code>.</p>
+<p>No attribute is created per cell. To map a single cell, use an indexed
+reference into the raw list such as <code>"encoders_raw[0]"</code>.</p>
+<p>Each cell still gets an element <code>.name</code> (shown in Live and in
+<code>Log.txt</code>). For 1-D matrices (one row) it is <code>"{sub_name}_{col}"</code>, where
+<code>sub_name</code> is <code>base_name</code> with a trailing <code>"s"</code> stripped (so
+<code>"Encoders"</code> → <code>Encoder_0</code>). For 2-D matrices it is
+<code>"{col}_{sub_name}_{row}"</code>. Both <code>add_encoder_matrix</code> and
+<code>add_button_matrix</code> are thin wrappers over the generic
+<code>add_matrix(identifiers, base_name, channels=None, element_factory=None,
+name_factory=None, is_private=False, **k)</code>.</p>
 <h4 id="add_button_matrix"><code>add_button_matrix</code></h4>
 <p>Identical to <code>add_encoder_matrix</code> but creates <code>ButtonElement</code>s. Use this
 for pads, clip-launch grids, and button rows.</p>
@@ -1378,7 +1422,7 @@ for pads, clip-launch grids, and button rows.</p>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">&quot;Row_1_Buttons&quot;</span><span class="p">,</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># → elements.row_1_buttons          (ButtonMatrixElement)</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># → elements.row_1_button_0 …       (individual ButtonElements)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># → elements.row_1_buttons_raw      (flat list of the 8 ButtonElements)</span>
 </span></code></pre></div>
 <p>The <code>ableton.v3.control_surface.create_matrix_identifiers(start, stop, width, flip_rows=False)</code>
 helper is handy for chunking a contiguous range of MIDI numbers into
@@ -1570,7 +1614,7 @@ doesn't have to be one of the built-in slots.</p>
 <tr>
 <td><code>component_map</code></td>
 <td><code>Dict[str, Type[Component]]</code></td>
-<td>Components to instantiate at startup. Accessible later as <code>self.component_map["ComponentName"]</code>. Defaults to <code>{}</code></td>
+<td><em>Additional</em> named components (your own, or overrides of built-ins). Merged over the <a href="#built-in-component-names">built-in names</a>. Defaults to <code>{}</code></td>
 </tr>
 </tbody>
 </table>
@@ -1729,7 +1773,11 @@ doesn't have to be one of the built-in slots.</p>
 </table>
 <h3 id="identification-handshake">Identification handshake</h3>
 <p>If your controller responds to the standard <em>device identity request</em>
-SysEx, Live will delay script startup until the identity response matches.</p>
+SysEx, set one of the response properties below. Components are still
+created at startup either way; what waits for a matching identity
+response is the <code>hello_messages</code>, the state refresh to the hardware,
+the session ring and auto-arm. Auto-arm (<code>include_auto_arming</code>) only
+works when an identity response is configured.</p>
 <table>
 <thead>
 <tr>
@@ -1818,31 +1866,34 @@ SysEx, Live will delay script startup until the identity response matches.</p>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">ControlSurface</span><span class="p">,</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">ControlSurfaceSpecification</span><span class="p">,</span>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface.components</span> <span class="kn">import</span> <span class="n">DeviceComponent</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="kn">from</span> <span class="nn">.elements</span> <span class="kn">import</span> <span class="n">BCR2000Elements</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="kn">from</span> <span class="nn">.elements</span> <span class="kn">import</span> <span class="n">BCR2000Elements</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">:</span> <span class="n">ControlSurface</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">return</span> <span class="p">{</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="s2">&quot;Device&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>            <span class="s2">&quot;parameter_controls&quot;</span><span class="p">:</span> <span class="s2">&quot;encoders&quot;</span><span class="p">,</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="p">},</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="p">}</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">:</span> <span class="n">ControlSurface</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        <span class="s2">&quot;Device&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>            <span class="s2">&quot;parameter_controls&quot;</span><span class="p">:</span> <span class="s2">&quot;encoders&quot;</span><span class="p">,</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="p">},</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="p">}</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>
 </span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="k">class</span> <span class="nc">BCR2000Specification</span><span class="p">(</span><span class="n">ControlSurfaceSpecification</span><span class="p">):</span>
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="n">elements_type</span> <span class="o">=</span> <span class="n">BCR2000Elements</span>
-</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="n">create_mappings_function</span> <span class="o">=</span> <span class="n">create_mappings</span>
-</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="n">component_map</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>        <span class="s2">&quot;Device&quot;</span><span class="p">:</span> <span class="n">DeviceComponent</span><span class="p">,</span>
-</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>    <span class="p">}</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="k">class</span> <span class="nc">BCR2000Specification</span><span class="p">(</span><span class="n">ControlSurfaceSpecification</span><span class="p">):</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="n">elements_type</span> <span class="o">=</span> <span class="n">BCR2000Elements</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="n">create_mappings_function</span> <span class="o">=</span> <span class="n">create_mappings</span>
 </span></code></pre></div>
+<p><code>"Device"</code> is a built-in name, so it needs no <code>component_map</code> entry.
+Don't register <code>"Device": DeviceComponent</code> yourself: the built-in entry
+is pre-configured with this specification's <code>parameter_bank_definitions</code>,
+<code>parameter_bank_size</code> and sensitivity settings, and a bare
+<code>DeviceComponent</code> would discard them.</p>
 <h2 id="controlsurface"><code>ControlSurface</code></h2>
 <p>The <code>ControlSurface</code> represents your controller at runtime. Live
 instantiates it once when the script is selected and disposes of it when
 the user switches to another script.</p>
-<p>A minimal subclass only has to call <code>super().__init__</code> with a
-specification instance:</p>
+<p>A minimal subclass only has to call <code>super().__init__</code> with the
+specification <em>class</em> (not an instance — on an instance
+<code>create_mappings_function</code> becomes a bound method and receives an extra
+argument):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># bcr_2000.py</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span> <span class="nn">logging</span>
@@ -1857,15 +1908,17 @@ specification instance:</p>
 </span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
 </span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c_instance</span><span class="p">):</span>
 </span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>            <span class="n">specification</span><span class="o">=</span><span class="n">BCR2000Specification</span><span class="p">(),</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>            <span class="n">specification</span><span class="o">=</span><span class="n">BCR2000Specification</span><span class="p">,</span>
 </span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>            <span class="n">c_instance</span><span class="o">=</span><span class="n">c_instance</span><span class="p">,</span>
 </span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>        <span class="p">)</span>
 </span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;BCR2000 remote script loaded&quot;</span><span class="p">)</span>
 </span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>
 </span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>    <span class="k">def</span> <span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="c1"># Called once, right after components are created.</span>
-</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>        <span class="c1"># Override to run extra setup; access self.component_map here.</span>
-</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>        <span class="c1"># Called once from ControlSurface.__init__. The base implementation</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>        <span class="c1"># creates the components named in create_mappings_function and</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>        <span class="c1"># wires their layers, so call it first; after it returns,</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>        <span class="c1"># self.component_map[&quot;...&quot;] holds the configured components.</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Unlike the legacy <code>_Framework.ControlSurface</code>, the v3 base class does
 <strong>not</strong> expose a <code>log_message</code> method — use Python's standard <code>logging</code>
@@ -1882,7 +1935,7 @@ module. Everything the loggers emit lands in Live's <code>Log.txt</code> (see
 <tbody>
 <tr>
 <td><code>setup()</code></td>
-<td>Override for post-init setup (register extra listeners, tweak components)</td>
+<td>Builds the components and modes from <code>create_mappings_function</code>. Override to add extra setup after <code>super().setup()</code></td>
 </tr>
 <tr>
 <td><code>disconnect()</code></td>
@@ -1929,11 +1982,11 @@ module. Everything the loggers emit lands in Live's <code>Log.txt</code> (see
 </tr>
 <tr>
 <td><code>component_map</code></td>
-<td>Dict of components created from <code>specification.component_map</code> (Live 11.3+)</td>
+<td><code>ComponentMap</code> of every named component: the built-ins plus <code>specification.component_map</code>. Entries are created lazily on first access</td>
 </tr>
 <tr>
 <td><code>elements</code></td>
-<td>Your <code>ElementsBase</code> instance (public on newer Live; <code>_elements</code> in the older decompiled v3)</td>
+<td>Your <code>ElementsBase</code> instance</td>
 </tr>
 <tr>
 <td><code>device_provider</code></td>
@@ -2044,7 +2097,7 @@ returned from <code>create_mappings_function</code> wires element names from
 </tr>
 <tr>
 <td><code>InstrumentFinderComponent</code></td>
-<td>Keeps track of the currently selected drum / Simpler instrument on the target track</td>
+<td>Keeps track of the currently selected drum / Simpler instrument on the target track. Imported from <code>ableton.v3.control_surface</code>, not <code>.components</code></td>
 </tr>
 <tr>
 <td><code>ClipboardComponent</code></td>
@@ -2071,8 +2124,8 @@ returned from <code>create_mappings_function</code> wires element names from
 <td>Changes the grid resolution of the step sequencer</td>
 </tr>
 <tr>
-<td><code>PaginatorComponent</code></td>
-<td>Pages <code>NoteEditorComponent</code> / <code>StepSequenceComponent</code></td>
+<td><code>Paginator</code> / <code>NoteEditorPaginator</code></td>
+<td>Pages <code>NoteEditorComponent</code> / <code>StepSequenceComponent</code> (helper objects, not <code>Component</code> subclasses)</td>
 </tr>
 <tr>
 <td><code>ClipActionsComponent</code></td>
@@ -2089,62 +2142,87 @@ returned from <code>create_mappings_function</code> wires element names from
 </tbody>
 </table>
 <p>The MIDI-editing cluster (<code>NoteEditor</code>, <code>StepSequence</code>, <code>LoopSelector</code>,
-<code>Playhead</code>, <code>GridResolution</code>, <code>Paginator</code>) is new in Live 12 and is
-what you reach for when your controller has a clip / step-sequencing
-page.</p>
+<code>Playhead</code>, <code>GridResolution</code>, <code>Paginator</code>) is what you reach for when
+your controller has a clip / step-sequencing page.</p>
+<h3 id="built-in-component-names">Built-in component names</h3>
+<p><code>ControlSurface.component_map</code> comes pre-filled with these names, so
+you can use them as keys in <code>create_mappings_function</code> without
+registering anything:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Accent, Active_Parameter, Clip_Actions, Device, Device_Navigation,
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Drum_Group, Mixer, Modifier_Background, Recording, Session,
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Session_Navigation, Session_Overview, Sliced_Simpler,
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Translating_Background, Transport, Undo_Redo, View_Based_Recording,
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>View_Control, View_Toggle
+</span></code></pre></div>
+<p><code>Background</code> and <code>Target_Track</code> are added during <code>setup()</code>. Some
+entries (<code>Device</code>, <code>Recording</code>, <code>View_Based_Recording</code>,
+<code>Session_Navigation</code>) are pre-configured from the specification, so
+override them in <code>specification.component_map</code> only when you really
+need a different class. The components are created lazily, on first
+access, with <code>is_enabled=False</code>; <code>setup()</code> enables the ones that appear
+in the mappings unless the section contains <code>"enable": False</code>.</p>
+<h3 id="control-names">Control names</h3>
 <p>See the decompiled source under <code>ableton/v3/control_surface/components/</code>
 for the exact control names each one exposes. For example
-<code>TransportComponent</code> exposes (among others):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>play_button, play_toggle_button, continue_button, stop_button
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>arrangement_record_button, session_record_button, arrangement_overdub_button
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>automation_arm_button, re_enable_automation_button, capture_midi_button
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>loop_button, metronome_button
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>punch_in_button, punch_out_button
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>tap_tempo_button, nudge_up_button, nudge_down_button
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>rewind_button, fastforward_button
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>prev_cue_button, next_cue_button, set_cue_button
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>tempo_coarse_encoder, tempo_fine_encoder, arrangement_position_encoder
+<code>TransportComponent</code> exposes:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>play_button, play_toggle_button, play_pause_button, stop_button
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>automation_arm_button, re_enable_automation_button, capture_midi_button
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>loop_button, metronome_button
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>punch_in_button, punch_out_button
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>tap_tempo_button, nudge_up_button, nudge_down_button
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>rewind_button, fastforward_button
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>prev_cue_button, next_cue_button, set_cue_button
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>record_quantize_button
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>tempo_coarse_encoder, tempo_fine_encoder
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>arrangement_position_encoder, loop_start_encoder
 </span></code></pre></div>
-<p>Any of them can be wired from <code>create_mappings_function</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">):</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">return</span> <span class="p">{</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="s2">&quot;Transport&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>            <span class="s2">&quot;play_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_0&quot;</span><span class="p">,</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>            <span class="s2">&quot;stop_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_1&quot;</span><span class="p">,</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>            <span class="s2">&quot;arrangement_record_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_button_2&quot;</span><span class="p">,</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="p">},</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="p">}</span>
+<p>The record buttons are not on <code>TransportComponent</code> but on
+<code>RecordingComponent</code> (built-in name <code>"Recording"</code>):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>session_record_button, session_overdub_button
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>arrangement_record_button, arrangement_overdub_button
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>new_button
 </span></code></pre></div>
-<p>Mapping values can also be indexed references into a matrix, e.g.
-<code>"row_1_buttons_raw[0]"</code>, which pulls a single element out of the flat
-<code>_raw</code> list that <code>add_button_matrix</code> creates.</p>
+<p>Any of them can be wired from <code>create_mappings_function</code>. To map single
+cells of a matrix, use indexed references into the flat <code>_raw</code> list
+that <code>add_button_matrix</code> creates:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span> <span class="nf">create_mappings</span><span class="p">(</span><span class="n">_</span><span class="p">):</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="s2">&quot;Transport&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>            <span class="s2">&quot;play_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_buttons_raw[0]&quot;</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>            <span class="s2">&quot;stop_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_buttons_raw[1]&quot;</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>        <span class="p">},</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="s2">&quot;Recording&quot;</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>            <span class="s2">&quot;arrangement_record_button&quot;</span><span class="p">:</span> <span class="s2">&quot;row_1_buttons_raw[2]&quot;</span><span class="p">,</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        <span class="p">},</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="p">}</span>
+</span></code></pre></div>
 <h3 id="writing-your-own-component">Writing your own component</h3>
 <p>Inherit from <code>Component</code>, declare controls, decorate handlers.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># my_component.py</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span> <span class="nn">logging</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span> <span class="nn">ableton.v3.base</span> <span class="kn">import</span> <span class="n">listens</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">Component</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface.controls</span> <span class="kn">import</span> <span class="n">ButtonControl</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">class</span> <span class="nc">MyShiftPageComponent</span><span class="p">(</span><span class="n">Component</span><span class="p">):</span>
-</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="n">shift_button</span> <span class="o">=</span> <span class="n">ButtonControl</span><span class="p">()</span>
-</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
-</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
-</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">__on_tempo_changed</span><span class="o">.</span><span class="n">subject</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span>
-</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
-</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="nd">@shift_button</span><span class="o">.</span><span class="n">pressed</span>
-</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="k">def</span> <span class="nf">shift_button</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
-</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;shift pressed&quot;</span><span class="p">)</span>
-</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>
-</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>    <span class="nd">@listens</span><span class="p">(</span><span class="s2">&quot;tempo&quot;</span><span class="p">)</span>
-</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>    <span class="k">def</span> <span class="nf">__on_tempo_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;tempo is now </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span><span class="o">.</span><span class="n">tempo</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># my_component.py</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kn">import</span> <span class="nn">logging</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="kn">from</span> <span class="nn">ableton.v3.base</span> <span class="kn">import</span> <span class="n">listens</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface</span> <span class="kn">import</span> <span class="n">Component</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="kn">from</span> <span class="nn">ableton.v3.control_surface.controls</span> <span class="kn">import</span> <span class="n">ButtonControl</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="k">class</span> <span class="nc">MyShiftPageComponent</span><span class="p">(</span><span class="n">Component</span><span class="p">):</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="n">shift_button</span> <span class="o">=</span> <span class="n">ButtonControl</span><span class="p">()</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">__on_tempo_changed</span><span class="o">.</span><span class="n">subject</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>    <span class="nd">@shift_button</span><span class="o">.</span><span class="n">pressed</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>    <span class="k">def</span> <span class="nf">shift_button</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_</span><span class="p">):</span>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;shift pressed&quot;</span><span class="p">)</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    <span class="nd">@listens</span><span class="p">(</span><span class="s2">&quot;tempo&quot;</span><span class="p">)</span>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a>    <span class="k">def</span> <span class="nf">__on_tempo_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;tempo is now </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span><span class="o">.</span><span class="n">tempo</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Register the component by adding it to <code>component_map</code> and (optionally)
 wiring its controls in <code>create_mappings_function</code>.</p>
@@ -2251,12 +2329,12 @@ module as shown above.</p>
 <td>Output-only control (LED strips, meters) with no input handling</td>
 </tr>
 <tr>
-<td><code>control_list(control_cls, size)</code></td>
-<td>Declare an indexed list of identical controls (grids, pages)</td>
+<td><code>control_list(control_type, control_count)</code></td>
+<td>Declare an indexed list of identical controls (grids, pages). Extra kwargs are forwarded to each control</td>
 </tr>
 <tr>
-<td><code>control_matrix(control_cls, w, h)</code></td>
-<td>2-D variant of <code>control_list</code></td>
+<td><code>control_matrix(control_type, **k)</code></td>
+<td>2-D variant of <code>control_list</code>; its dimensions come from the matrix element it is mapped to</td>
 </tr>
 </tbody>
 </table>

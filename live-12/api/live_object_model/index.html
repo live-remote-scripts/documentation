@@ -543,11 +543,10 @@ parameters and so on. It is exposed by the native <code>Live</code> module, whic
 is injected into the Python interpreter by the host and has no source in
 the decompiled bindings. Everything in <code>ableton.v3</code> ultimately drives
 the LOM.</p>
-<p>Julien Bayle maintains an exhaustive LOM reference at
-<a href="https://structure-void.com/PythonLiveAPI_documentation/">structure-void.com/PythonLiveAPI_documentation</a>
-and the HTML cheat sheets shipped by Ableton:
-<code>/Applications/Ableton Live 11 Suite.app/Contents/App-Resources/Core Library/Resources/LiveModule.html</code>
-(macOS). Use those as your field reference; this page only covers the
+<p>Julien Bayle maintains an exhaustive LOM reference for Live 9–12 at
+<a href="https://midiremotescripts.structure-void.com/">midiremotescripts.structure-void.com</a>
+(see the <em>LOM map</em> guide and the <code>Live.*</code> pages of the Live 12
+reference). Use it as your field reference; this page only covers the
 access patterns that are specific to Remote Scripts.</p>
 <h2 id="entry-points">Entry points</h2>
 <p>From a <code>ControlSurface</code> or a <code>Component</code>, two properties give you
@@ -579,10 +578,9 @@ everything else:</p>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">song</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">selected_track</span>      <span class="c1"># currently selected track</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">song</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">selected_scene</span>      <span class="c1"># currently selected scene</span>
 </span></code></pre></div>
-<p>In Components you should always use <code>self.song</code> — it is dependency-
-injected and reflects any session-ring linking the specification set
-up. Avoid importing and calling <code>Live.Application.get_application()</code>
-directly from a component.</p>
+<p>In Components, prefer <code>self.song</code> and <code>self.application</code> over reaching
+for module-level globals. <code>self.song</code> is dependency-injected by the
+control surface, which keeps components decoupled and testable.</p>
 <h2 id="reaching-parts-of-the-tree">Reaching parts of the tree</h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">track</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">song</span><span class="o">.</span><span class="n">tracks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">track</span><span class="o">.</span><span class="n">name</span>                    <span class="c1"># str</span>
