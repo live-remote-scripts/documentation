@@ -77,14 +77,14 @@ Python host, ends up here.
 
 | OS      | Path                                                           |
 |---------|----------------------------------------------------------------|
-| macOS   | `~/Library/Preferences/Ableton/Live 12.x.y/Preferences/Log.txt` |
+| macOS   | `~/Library/Preferences/Ableton/Live 12.x.y/Log.txt`            |
 | Windows | `%USERPROFILE%\AppData\Roaming\Ableton\Live 12.x.y\Preferences\Log.txt` |
 
 ```bash
-tail -f "$HOME/Library/Preferences/Ableton/Live 12.0.5/Preferences/Log.txt"
+tail -f "$HOME/Library/Preferences/Ableton/Live 12.4.16/Log.txt"
 ```
 
-The `11.x.y` part changes with every Live patch release; the directory
+The `12.x.y` part changes with every Live patch release; the directory
 name matches the version string shown in *Live → About*.
 
 Import errors, syntax errors, and uncaught exceptions in your script all

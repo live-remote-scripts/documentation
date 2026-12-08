@@ -75,10 +75,6 @@ from ableton.v3.control_surface import (
     ControlSurface,
     ControlSurfaceSpecification,
 )
-from ableton.v3.control_surface.components import (
-    DeviceComponent,
-    TransportComponent,
-)
 from .elements import BCR2000Elements
 
 
@@ -90,6 +86,8 @@ def create_mappings(_: ControlSurface) -> Dict[str, dict]:
         "Transport": {
             "play_button": "play_button",
             "stop_button": "stop_button",
+        },
+        "Recording": {
             "arrangement_record_button": "record_button",
         },
     }
@@ -98,17 +96,19 @@ def create_mappings(_: ControlSurface) -> Dict[str, dict]:
 class BCR2000Specification(ControlSurfaceSpecification):
     elements_type = BCR2000Elements
     create_mappings_function = create_mappings
-    component_map = {
-        "Device": DeviceComponent,
-        "Transport": TransportComponent,
-    }
 ```
+
+The top-level keys (`"Device"`, `"Transport"`, `"Recording"`) name
+components. These three are built in, so `component_map` stays empty —
+see [Built-in component names](api/main_components.md#built-in-component-names).
 
 Mapping keys on the left are *control* names declared on the component
 class (see the component's source under
 `ableton/v3/control_surface/components/`). Values on the right are
 *element* attribute names on your `ElementsBase` subclass — the
-snake_cased form of the `name` you passed to each `add_*` call.
+snake_cased form of the `name` you passed to each `add_*` call. If a key
+names a control that doesn't exist on the component, the script fails
+to load with an `UnhandledElementError`.
 
 ## 4. Wire the entry point
 
@@ -129,11 +129,16 @@ logger = logging.getLogger(__name__)
 class CustomBCR2000(ControlSurface):
     def __init__(self, c_instance):
         super().__init__(
-            specification=BCR2000Specification(),
+            specification=BCR2000Specification,
             c_instance=c_instance,
         )
         logger.info("BCR2000 loaded")
 ```
+
+Pass the specification *class*, not an instance — that is what the
+factory scripts do. On an instance, Python binds
+`create_mappings_function` as a method, so `create_mappings` receives
+an extra argument and the script fails to load with a `TypeError`.
 
 ```python
 # __init__.py
@@ -179,29 +184,33 @@ class TempoNudgeComponent(Component):
         self.song.tempo = max(20.0, self.song.tempo - 1.0)
 ```
 
-Register it like any other component:
+Register it in `component_map` on your specification (built-in
+components such as `"Device"` and `"Transport"` don't need an entry):
 
 ```python
-component_map = {
-    "Device": DeviceComponent,
-    "Transport": TransportComponent,
-    "TempoNudge": TempoNudgeComponent,
-}
-
 def create_mappings(_):
     return {
         "TempoNudge": {
-            "nudge_up_button": "button_0",
-            "nudge_down_button": "button_1",
+            "nudge_up_button": "buttons_raw[0]",
+            "nudge_down_button": "buttons_raw[1]",
         },
         # ...
     }
+
+
+class BCR2000Specification(ControlSurfaceSpecification):
+    elements_type = BCR2000Elements
+    create_mappings_function = create_mappings
+    component_map = {
+        "TempoNudge": TempoNudgeComponent,
+    }
 ```
 
-Matrix cells created by `add_button_matrix([[65, 66, ...]], "Buttons")`
-are reachable as `button_0`, `button_1`, … (the base name with its
-trailing `s` stripped), or as `buttons_raw[0]`, `buttons_raw[1]`, … via
-the flat raw list.
+`add_button_matrix([[65, 66, ...]], "Buttons")` exposes only two
+attributes: `buttons` (the whole `ButtonMatrixElement`) and
+`buttons_raw` (a flat list of its cells). There is no per-cell attribute
+like `button_0`; to map a single cell, index into the raw list as shown
+above.
 
 See [Event Listeners](api/listeners.md) when you need to react to Live
 pushing changes back (tempo, selection, clip playback, ...).
