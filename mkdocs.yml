@@ -1,5 +1,5 @@
 site_name: Unofficial Live Remote Scripts Docs
-site_url: https://live-remote-scripts.github.io
+site_url: https://live-remote-scripts.github.io/documentation/
 theme:
   name: material
   palette:
