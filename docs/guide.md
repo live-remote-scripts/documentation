@@ -1,15 +1,25 @@
+<p class="lrs-eyebrow">Guide</p>
+
 # Building Your First Remote Script
 
 This page walks through a minimal but working Remote Script for the
-Behringer BCR2000 end-to-end. The patterns here apply to any Class-
-Compliant MIDI controller — swap the MIDI numbers and the file names.
+Behringer BCR2000 end-to-end. The patterns here apply to any Class-Compliant
+MIDI controller — swap the MIDI numbers and the file names.
+{ .lrs-lead }
 
-## 1. Lay out the package
+<div class="lrs-meta">
+  <span>Behringer BCR2000</span>
+  <span>ableton.v3</span>
+  <span>4 files</span>
+  <span>Live 12</span>
+</div>
+
+## <span class="lrs-step">01</span> Lay out the package { #1-lay-out-the-package }
 
 Create a folder under Live's user Remote Scripts directory (see
 [Getting Started](getting_started.md) for paths):
 
-```
+``` text title="BCR2000/"
 BCR2000/
 ├── __init__.py
 ├── elements.py
@@ -17,18 +27,18 @@ BCR2000/
 └── bcr_2000.py
 ```
 
-Restart Live after creating the folder. If anything goes wrong at
-import time, Live silently drops the script — tail `Log.txt` to see
-the traceback.
+!!! warning "Live fails silently"
 
-## 2. Declare the hardware
+    Restart Live after creating the folder. If anything goes wrong at
+    import time, Live silently drops the script — tail `Log.txt` to see
+    the traceback.
+
+## <span class="lrs-step">02</span> Declare the hardware { #2-declare-the-hardware }
 
 `elements.py` is the physical layer. One `add_*` call per set of
 controls.
 
-```python
-# elements.py
-
+``` python title="elements.py" linenums="1"
 from ableton.v3.control_surface import MIDI_CC_TYPE, ElementsBase
 
 
@@ -57,19 +67,19 @@ class BCR2000Elements(ElementsBase):
         self.add_button(75, "Record_Button", msg_type=MIDI_CC_TYPE)
 ```
 
-The attribute name attached to `self` is just
-`name.lower().replace(' ', '_')`, so `"Play"` would become
-`self.play`, not `self.play_button`. The mapping dict below assumes the
-`_button` suffix.
+!!! note "Naming matters"
 
-## 3. Describe the controller
+    The attribute name attached to `self` is just
+    `name.lower().replace(' ', '_')`, so `"Play"` would become
+    `self.play`, not `self.play_button`. The mapping dict below assumes the
+    `_button` suffix.
+
+## <span class="lrs-step">03</span> Describe the controller { #3-describe-the-controller }
 
 `specification.py` says *what the controller is capable of* and
 *how its elements map onto components*.
 
-```python
-# specification.py
-
+``` python title="specification.py" linenums="1"
 from typing import Dict
 from ableton.v3.control_surface import (
     ControlSurface,
@@ -110,14 +120,12 @@ snake_cased form of the `name` you passed to each `add_*` call. If a key
 names a control that doesn't exist on the component, the script fails
 to load with an `UnhandledElementError`.
 
-## 4. Wire the entry point
+## <span class="lrs-step">04</span> Wire the entry point { #4-wire-the-entry-point }
 
 `bcr_2000.py` ties the specification to the running surface, and
 `__init__.py` is what Live imports.
 
-```python
-# bcr_2000.py
-
+``` python title="bcr_2000.py" linenums="1"
 import logging
 
 from ableton.v3.control_surface import ControlSurface
@@ -135,14 +143,14 @@ class CustomBCR2000(ControlSurface):
         logger.info("BCR2000 loaded")
 ```
 
-Pass the specification *class*, not an instance — that is what the
-factory scripts do. On an instance, Python binds
-`create_mappings_function` as a method, so `create_mappings` receives
-an extra argument and the script fails to load with a `TypeError`.
+!!! note "Pass the class, not an instance"
 
-```python
-# __init__.py
+    Pass the specification *class*, not an instance — that is what the
+    factory scripts do. On an instance, Python binds
+    `create_mappings_function` as a method, so `create_mappings` receives
+    an extra argument and the script fails to load with a `TypeError`.
 
+``` python title="__init__.py" linenums="1"
 from .bcr_2000 import CustomBCR2000
 
 
@@ -150,23 +158,23 @@ def create_instance(c_instance):
     return CustomBCR2000(c_instance=c_instance)
 ```
 
-## 5. Select it in Live
+## <span class="lrs-step">05</span> Select it in Live { #5-select-it-in-live }
 
 In Live's preferences (**Link / Tempo / MIDI**), pick *BCR2000* as a
 *Control Surface*. Choose your controller's MIDI input/output in the
 *Input* and *Output* columns to the right. The script is live as soon
 as both dropdowns are set.
 
-You should see the `BCR2000 loaded` line appear in `Log.txt`. Turning
-an encoder should now move the currently selected device's parameters.
+!!! next "Check it worked"
 
-## 6. Add custom behaviour
+    You should see the `BCR2000 loaded` line appear in `Log.txt`. Turning
+    an encoder should now move the currently selected device's parameters.
+
+## <span class="lrs-step">06</span> Add custom behaviour { #6-add-custom-behaviour }
 
 To do something the stock components don't cover, write your own:
 
-```python
-# tempo_nudge.py
-
+``` python title="tempo_nudge.py" linenums="1"
 from ableton.v3.control_surface import Component
 from ableton.v3.control_surface.controls import ButtonControl
 
@@ -187,7 +195,7 @@ class TempoNudgeComponent(Component):
 Register it in `component_map` on your specification (built-in
 components such as `"Device"` and `"Transport"` don't need an entry):
 
-```python
+``` python title="specification.py" linenums="1"
 def create_mappings(_):
     return {
         "TempoNudge": {
@@ -212,16 +220,17 @@ attributes: `buttons` (the whole `ButtonMatrixElement`) and
 like `button_0`; to map a single cell, index into the raw list as shown
 above.
 
-See [Event Listeners](api/listeners.md) when you need to react to Live
-pushing changes back (tempo, selection, clip playback, ...).
+!!! next "Next up"
 
-## Debugging checklist
+    See [Event Listeners](api/listeners.md) when you need to react to Live
+    pushing changes back (tempo, selection, clip playback, ...).
 
-- Script missing from the dropdown → import error. Check `Log.txt`.
-- Controls do nothing → MIDI numbers or `msg_type` wrong. Watch the
-  input with a MIDI monitor and compare to your `add_*` calls.
-- Encoders jump or only move in one direction → wrong `map_mode`.
-- Mapping key errors in `Log.txt` → the control name on the left-hand
-  side of your mapping does not exist on the component. Open the
-  component source and verify the attribute names.
-- Changes to Python files not picked up → you must restart Live.
+## <span class="lrs-step">07</span> Debugging checklist { #debugging-checklist }
+
+| Symptom | Cause and fix |
+| --- | --- |
+| Script missing from the dropdown | Import error. Check `Log.txt`. |
+| Controls do nothing | MIDI numbers or `msg_type` wrong. Watch the input with a MIDI monitor and compare to your `add_*` calls. |
+| Encoders jump or only move one way | Wrong `map_mode`. |
+| Mapping key errors in `Log.txt` | The control name on the left-hand side of your mapping does not exist on the component. Open the component source and verify the attribute names. |
+| Python changes not picked up | You must restart Live. |

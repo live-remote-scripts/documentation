@@ -1,0 +1,667 @@
+/* ==========================================================================
+   Live Remote Scripts — theme overrides for Material for MkDocs
+   Headings, labels and code: JetBrains Mono. Body text: Poppins.
+   Dashed lines only between panes; boxes inside the page have no borders.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Palette tokens
+   -------------------------------------------------------------------------- */
+
+[data-md-color-scheme="slate"] {
+  --lrs-bg: #0f1012;
+  --lrs-surface: #1a1b1f;
+  --lrs-code-bg: #151619;
+  --lrs-line: #25272c;
+  --lrs-text: #eceae6;
+  --lrs-body: #c6c4bf;
+  --lrs-muted: #8f8e94;
+  --lrs-dim: #6b6a70;
+  --lrs-accent: #ff8a3d;
+  --lrs-accent-hover: #ffb07a;
+  --lrs-accent-tint: rgba(255, 138, 61, 0.10);
+  --lrs-inline-bg: #202126;
+  --lrs-inline-fg: #f3c29f;
+  --lrs-linenum: #4a4c53;
+  --lrs-warning: #ffb454;
+  --lrs-warning-tint: rgba(255, 180, 84, 0.09);
+  --lrs-note: #7fb8ff;
+  --lrs-note-tint: rgba(127, 184, 255, 0.09);
+  --lrs-next: #8fd6a4;
+  --lrs-next-tint: rgba(143, 214, 164, 0.09);
+
+  --md-code-hl-keyword-color: #ff9e64;
+  --md-code-hl-string-color: #a9d18e;
+  --md-code-hl-number-color: #f2c66d;
+  --md-code-hl-comment-color: #7e808a;
+  --md-code-hl-function-color: #7fb8ff;
+  --md-code-hl-constant-color: #e6a6ff;
+  --md-code-hl-special-color: #e6a6ff;
+  --md-code-hl-name-color: #dad8d2;
+  --md-code-hl-variable-color: #dad8d2;
+  --md-code-hl-operator-color: #b8b6b0;
+  --md-code-hl-punctuation-color: #8f8e94;
+  --md-code-hl-generic-color: #8f8e94;
+  --md-code-fg-color: #dad8d2;
+}
+
+[data-md-color-scheme="default"] {
+  --lrs-bg: #fafaf7;
+  --lrs-surface: #edebe4;
+  --lrs-code-bg: #f3f2ec;
+  --lrs-line: #d6d4cc;
+  --lrs-text: #161614;
+  --lrs-body: #3b3a36;
+  --lrs-muted: #68675f;
+  --lrs-dim: #7a786f;
+  --lrs-accent: #c2490c;
+  --lrs-accent-hover: #9a3a08;
+  --lrs-accent-tint: rgba(194, 73, 12, 0.08);
+  --lrs-inline-bg: #edebe4;
+  --lrs-inline-fg: #a33f0a;
+  --lrs-linenum: #afada5;
+  --lrs-warning: #9a5800;
+  --lrs-warning-tint: rgba(214, 138, 20, 0.12);
+  --lrs-note: #1f5fbf;
+  --lrs-note-tint: rgba(31, 95, 191, 0.08);
+  --lrs-next: #2c7a45;
+  --lrs-next-tint: rgba(44, 122, 69, 0.09);
+
+  --md-code-hl-keyword-color: #b4460a;
+  --md-code-hl-string-color: #3b7621;
+  --md-code-hl-number-color: #8f5f00;
+  --md-code-hl-comment-color: #6b6c75;
+  --md-code-hl-function-color: #1f5fbf;
+  --md-code-hl-constant-color: #8a3fb8;
+  --md-code-hl-special-color: #8a3fb8;
+  --md-code-hl-name-color: #24231f;
+  --md-code-hl-variable-color: #24231f;
+  --md-code-hl-operator-color: #55544f;
+  --md-code-hl-punctuation-color: #68675f;
+  --md-code-hl-generic-color: #68675f;
+  --md-code-fg-color: #24231f;
+}
+
+/* Map the tokens onto Material's own variables */
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--lrs-bg);
+  --md-default-fg-color: var(--lrs-text);
+  --md-default-fg-color--light: var(--lrs-muted);
+  --md-default-fg-color--lighter: var(--lrs-dim);
+  --md-default-fg-color--lightest: var(--lrs-line);
+  --md-typeset-color: var(--lrs-body);
+  --md-typeset-a-color: var(--lrs-accent);
+  --md-primary-fg-color: var(--lrs-bg);
+  --md-primary-bg-color: var(--lrs-text);
+  --md-primary-bg-color--light: var(--lrs-muted);
+  --md-accent-fg-color: var(--lrs-accent-hover);
+  --md-accent-fg-color--transparent: var(--lrs-accent-tint);
+  --md-code-bg-color: var(--lrs-code-bg);
+  --md-footer-bg-color: var(--lrs-bg);
+  --md-footer-bg-color--dark: var(--lrs-bg);
+  --md-footer-fg-color: var(--lrs-text);
+  --md-footer-fg-color--light: var(--lrs-muted);
+  --md-footer-fg-color--lighter: var(--lrs-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Layout: wider grid, readable column, dashed lines between panes
+   -------------------------------------------------------------------------- */
+
+.md-grid {
+  max-width: 72rem;
+}
+
+.md-content__inner {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1.2rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content {
+    border-left: 1px dashed var(--lrs-line);
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-content {
+    border-right: 1px dashed var(--lrs-line);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.md-header,
+.md-header--shadow {
+  background-color: var(--lrs-bg);
+  color: var(--lrs-text);
+  box-shadow: none;
+  border-bottom: 1px dashed var(--lrs-line);
+}
+
+.md-header__button.md-logo img {
+  height: 1.8rem;
+  border-radius: 0.3rem;
+}
+
+.md-header__title {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-search__form {
+  background-color: var(--lrs-surface);
+  border-radius: 0.5rem;
+}
+
+.md-search__form:hover {
+  background-color: var(--lrs-surface);
+}
+
+.md-search__input {
+  font-family: var(--md-text-font-family);
+}
+
+.md-search__input::placeholder {
+  color: var(--lrs-muted);
+}
+
+.md-version__current {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  margin-left: 0.6rem;
+  background-color: var(--lrs-surface);
+  border-radius: 999px;
+}
+
+.md-source__repository {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar navigation
+   -------------------------------------------------------------------------- */
+
+.md-nav {
+  font-size: 0.7rem;
+}
+
+/* The site name repeats above the nav on desktop: the header already shows it */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
+}
+
+/* Group labels (navigation.sections): "Start here", "Remote Scripts API" … */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lrs-muted);
+}
+
+.md-nav--primary .md-nav__link {
+  color: var(--lrs-body);
+}
+
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary .md-nav__link--active:hover {
+  color: var(--lrs-accent);
+  font-weight: 600;
+}
+
+.md-nav--primary .md-nav__item > a.md-nav__link--active {
+  background-color: var(--lrs-accent-tint);
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  margin-inline: -0.5rem;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--lrs-accent-hover);
+}
+
+/* "On this page" */
+.md-nav--secondary .md-nav__title {
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lrs-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+.md-nav--secondary .md-nav__link {
+  color: var(--lrs-muted);
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: var(--lrs-text);
+}
+
+/* Breadcrumb (navigation.path) */
+.md-path {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  color: var(--lrs-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--lrs-body);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: var(--md-code-font-family);
+  color: var(--lrs-text);
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 1rem;
+}
+
+.md-typeset h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 2.8rem 0 1rem;
+}
+
+.md-typeset h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.md-typeset strong {
+  color: var(--lrs-text);
+  font-weight: 600;
+}
+
+.md-typeset a {
+  color: var(--lrs-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--lrs-accent) 40%, transparent);
+}
+
+.md-typeset a:hover {
+  color: var(--lrs-accent-hover);
+}
+
+.md-typeset .headerlink {
+  text-decoration: none;
+  color: var(--lrs-dim);
+}
+
+/* Page furniture used in guide.md */
+.md-typeset .lrs-eyebrow {
+  margin: 1.2rem 0 0.7rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lrs-accent);
+}
+
+.md-typeset .lrs-lead {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.md-typeset .lrs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 2rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--lrs-line);
+}
+
+.md-typeset .lrs-meta span {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background-color: var(--lrs-surface);
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  color: var(--lrs-body);
+}
+
+.md-typeset .lrs-step {
+  margin-right: 0.8rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--lrs-accent);
+  vertical-align: 0.3em;
+}
+
+/* --------------------------------------------------------------------------
+   Inline code
+   -------------------------------------------------------------------------- */
+
+.md-typeset :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background-color: var(--lrs-inline-bg);
+  color: var(--lrs-inline-fg);
+  font-size: 0.86em;
+  box-shadow: none;
+}
+
+.md-typeset a > code {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Code blocks
+   -------------------------------------------------------------------------- */
+
+.md-typeset .highlight {
+  margin: 1.2em 0;
+}
+
+.md-typeset pre > code {
+  border-radius: 0.6rem;
+}
+
+.md-typeset .highlight span.filename {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 1rem;
+  height: 2.1rem;
+  border: none;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background-color: var(--lrs-surface);
+  font-family: var(--md-code-font-family);
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--lrs-text);
+}
+
+.md-typeset .highlight span.filename::before {
+  display: none;
+}
+
+/* Language label on the right of the filename bar */
+.md-typeset .highlight span.filename::after {
+  margin-left: auto;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lrs-muted);
+}
+
+.md-typeset .language-python span.filename::after { content: "python"; }
+.md-typeset .language-text span.filename::after { content: "text"; }
+.md-typeset .language-bash span.filename::after,
+.md-typeset .language-sh span.filename::after { content: "shell"; }
+.md-typeset .language-yaml span.filename::after { content: "yaml"; }
+
+.md-typeset .highlight span.filename + pre > code,
+.md-typeset .highlight span.filename + .highlighttable,
+.md-typeset .highlight span.filename + .highlighttable code {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Line numbers */
+.md-typeset .highlighttable {
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.md-typeset .highlighttable .linenos {
+  background-color: var(--lrs-code-bg);
+}
+
+.md-typeset .highlighttable .linenodiv {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.md-typeset .highlighttable .linenodiv pre,
+.md-typeset .highlighttable .linenodiv a {
+  color: var(--lrs-linenum);
+  text-decoration: none;
+}
+
+.highlight .c,
+.highlight .c1,
+.highlight .ch,
+.highlight .cm,
+.highlight .cs {
+  font-style: italic;
+}
+
+.highlight .nd {
+  color: var(--md-code-hl-constant-color);
+}
+
+/* Copy button */
+.md-clipboard {
+  color: var(--lrs-muted);
+}
+
+.md-clipboard:hover,
+.md-clipboard:focus {
+  color: var(--lrs-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Admonitions: tinted, borderless
+   -------------------------------------------------------------------------- */
+
+:root {
+  --md-admonition-icon--next: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>');
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  --lrs-callout: var(--lrs-note);
+  --lrs-callout-tint: var(--lrs-note-tint);
+  margin: 1.4em 0;
+  padding: 0.7rem 0.9rem 0.7rem 2.6rem;
+  border: none;
+  border-radius: 0.6rem;
+  background-color: var(--lrs-callout-tint);
+  box-shadow: none;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--lrs-body);
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  margin: 0 0 0.2rem -2.6rem;
+  padding: 0 0 0 2.6rem;
+  border: none;
+  background-color: transparent;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lrs-callout);
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  top: 0.15rem;
+  left: 0.9rem;
+  background-color: var(--lrs-callout);
+}
+
+.md-typeset .admonition > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .admonition > .admonition-title + p {
+  margin-top: 0;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset .admonition.caution,
+.md-typeset .admonition.danger,
+.md-typeset .admonition.failure,
+.md-typeset .admonition.bug {
+  --lrs-callout: var(--lrs-warning);
+  --lrs-callout-tint: var(--lrs-warning-tint);
+}
+
+.md-typeset .admonition.tip,
+.md-typeset .admonition.success,
+.md-typeset .admonition.next {
+  --lrs-callout: var(--lrs-next);
+  --lrs-callout-tint: var(--lrs-next-tint);
+}
+
+.md-typeset .admonition.next > .admonition-title::before {
+  -webkit-mask-image: var(--md-admonition-icon--next);
+  mask-image: var(--md-admonition-icon--next);
+}
+
+/* --------------------------------------------------------------------------
+   Tables (debugging checklist and the API reference)
+   -------------------------------------------------------------------------- */
+
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border: none;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background-color: var(--lrs-surface);
+  font-size: 0.75rem;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: transparent;
+  border-bottom: 1px solid var(--lrs-line);
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lrs-muted);
+  padding: 0.6rem 1rem;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--lrs-line);
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) tr:first-child td {
+  border-top: none;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) td:first-child {
+  font-family: var(--md-code-font-family);
+  font-size: 0.675rem;
+  font-weight: 600;
+  color: var(--lrs-text);
+}
+
+/* --------------------------------------------------------------------------
+   Footer: previous / next cards
+   -------------------------------------------------------------------------- */
+
+.md-footer {
+  border-top: 1px dashed var(--lrs-line);
+}
+
+.md-footer__inner {
+  gap: 0.8rem;
+  padding: 1.2rem 0.8rem;
+}
+
+.md-footer__link {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background-color: var(--lrs-surface);
+  color: var(--lrs-text);
+  opacity: 1;
+}
+
+.md-footer__link:hover {
+  color: var(--lrs-accent);
+  opacity: 1;
+}
+
+.md-footer__link--next {
+  justify-content: flex-end;
+}
+
+.md-footer__title {
+  font-family: var(--md-code-font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.md-footer__direction {
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lrs-muted);
+  opacity: 1;
+}
+
+.md-footer-meta {
+  background-color: var(--lrs-bg);
+}
+
+.md-copyright {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  color: var(--lrs-muted);
+}

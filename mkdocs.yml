@@ -1,25 +1,67 @@
 site_name: Unofficial Live Remote Scripts Docs
 site_url: https://live-remote-scripts.github.io
+repo_url: https://github.com/live-remote-scripts/documentation
+repo_name: live-remote-scripts/documentation
+edit_uri: edit/main/docs/
 theme:
   name: material
-  palette:
-    scheme: slate
   logo: assets/logo.png
+  favicon: assets/logo.png
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Poppins
+    code: JetBrains Mono
+  palette:
+    # Dark first, so the site still opens dark for readers with no OS preference
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.path
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
 extra:
   version:
     provider: mike
     default: live-12
     alias: true
+extra_css:
+  - stylesheets/extra.css
 nav:
-  - About: index.md
-  - Getting Started: getting_started.md
-  - Build Your First Script: guide.md
+  - Start here:
+      - About: index.md
+      - Getting Started: getting_started.md
+      - Build Your First Script: guide.md
   - Remote Scripts API:
       - Main Components: api/main_components.md
       - Live Object Model: api/live_object_model.md
       - Listeners: api/listeners.md
-  - Contribution: contribution.md
+  - Project:
+      - Contribution: contribution.md
 markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
